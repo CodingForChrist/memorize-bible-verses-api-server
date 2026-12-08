@@ -8,21 +8,24 @@ const urlForGetBiblesEndpoint = `${baseUrl}/api/v1/bibles`;
 
 describe("Get Bibles Endpoint", () => {
   test("should successfully return all bibles", async () => {
-    const response = await fetch(urlForGetBiblesEndpoint, {
-      method: "POST",
+    const url = new URL(urlForGetBiblesEndpoint);
+    url.searchParams.set("language", "eng");
+    url.searchParams.set("includeFullDetails", "false");
+
+    const response = await fetch(url, {
       headers: {
         "Content-Type": "application/json",
         "Application-User-Id": appUserId,
       },
-      body: JSON.stringify({
-        language: "eng",
-        includeFullDetails: false,
-      }),
     });
 
     const body = await response.json();
 
-    assert.equal(response.status, 200);
+    assert.equal(
+      response.status,
+      200,
+      `Expected status 200, got ${response.status}. Response body:\n${JSON.stringify(body, null, 2)}`,
+    );
     assert.equal(typeof body, "object");
     assert.ok(Array.isArray(body.data));
     assert.ok(body.data.length > 20);

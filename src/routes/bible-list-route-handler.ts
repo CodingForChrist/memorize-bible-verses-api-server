@@ -11,10 +11,10 @@ export default async function bibleListRouteHandler(
     abbreviation: z.string().optional(),
     name: z.string().optional(),
     ids: z.string().array().optional(),
-    includeFullDetails: z.boolean().optional(),
+    includeFullDetails: z.union([z.boolean(), z.stringbool()]).optional(),
   });
 
-  const trustedParameters = schema.parse(request.body);
+  const trustedParameters = schema.parse(request.query);
   const results = await listBibles(trustedParameters);
   response.status(200).json(results);
 }

@@ -14,7 +14,7 @@ export default async function bookListRouteHandler(
 
   const { bibleId: trustedBibleId, ...trustedParameters } = schema.parse({
     ...request.params,
-    ...request.body,
+    ...request.query,
   });
 
   const results = await listBooks(trustedBibleId, trustedParameters);
