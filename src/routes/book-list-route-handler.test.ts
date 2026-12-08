@@ -9,7 +9,7 @@ import type { Express } from "express";
 
 mock.module("../services/api-bible/index.ts", {
   exports: {
-    getBooks: mock.fn(() =>
+    listBooks: mock.fn(() =>
       Promise.resolve({
         data: [
           {
@@ -37,7 +37,7 @@ describe("bookRouteHandler", () => {
 
   beforeEach(async () => {
     const { default: bookRouteHandler } =
-      await import("./book-route-handler.ts");
+      await import("./book-list-route-handler.ts");
 
     app = express();
     app.use(express.json());

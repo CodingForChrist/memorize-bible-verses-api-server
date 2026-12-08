@@ -2,8 +2,10 @@ import { ApiBibleClient } from "./api-bible-client.ts";
 
 const apiBibleClient = new ApiBibleClient();
 
-export const getBibles = apiBibleClient.getBibles.bind(apiBibleClient);
-export const getBooks = apiBibleClient.getBooks.bind(apiBibleClient);
+export const listBibles = apiBibleClient.listBibles.bind(apiBibleClient);
+export const listBooks = apiBibleClient.listBooks.bind(apiBibleClient);
+export const listChapters = apiBibleClient.listChapters.bind(apiBibleClient);
+export const listVerses = apiBibleClient.listVerses.bind(apiBibleClient);
 export const getVerse = apiBibleClient.getVerse.bind(apiBibleClient);
 export const getPassage = apiBibleClient.getPassage.bind(apiBibleClient);
 export const searchForVerses =

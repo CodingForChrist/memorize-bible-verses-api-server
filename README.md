@@ -36,7 +36,7 @@ Create an [API.Bible developer account](https://docs.api.bible/getting-started/s
 
 This server wraps the following API endpoints provided by API.Bible:
 
-1. [Get Bibles](https://api.bible/api-reference#tag/bibles/GET/bibles)
+1. [List Bibles](https://api.bible/api-reference#tag/bibles/GET/bibles)
 
    Here's an example API call that gets the details for two Bible IDs:
 
@@ -47,7 +47,7 @@ This server wraps the following API endpoints provided by API.Bible:
    --header "Application-User-Id: <YOUR_APP_USER_ID>"
    ```
 
-2. [Get Books](https://api.bible/api-reference#tag/books/GET/bibles/{bibleId}/books)
+2. [List Books](https://api.bible/api-reference#tag/books/GET/bibles/{bibleId}/books)
 
    Here's an example API call to get the books of the bible for the World English Bible translation:
 
@@ -58,7 +58,27 @@ This server wraps the following API endpoints provided by API.Bible:
    --header "Application-User-Id: <YOUR_APP_USER_ID>"
    ```
 
-3. [Get Verse](https://api.bible/api-reference#tag/verses/GET/bibles/{bibleId}/verses/{verseId})
+3. [List Chapters](https://api.bible/api-reference#tag/chapters/GET/bibles/{bibleId}/books/{bookId}/chapters)
+
+   Here's an example API call to get the chapters in the book of Genesis for the World English Bible translation:
+
+   ```bash
+   curl http://localhost:4000/api/v1/bibles/32664dc3288a28df-02/books/GEN/chapters --request POST \
+   --header "Content-Type: application/json" \
+   --header "Application-User-Id: <YOUR_APP_USER_ID>"
+   ```
+
+4. [List Verses](https://api.bible/api-reference#tag/verses/GET/bibles/{bibleId}/chapters/{chapterId}/verses)
+
+   Here's an example API call to get the verses in Genesis chapter 1 for the World English Bible translation:
+
+   ```bash
+   curl http://localhost:4000/api/v1/bibles/32664dc3288a28df-02/chapters/GEN.1/verses --request POST \
+   --header "Content-Type: application/json" \
+   --header "Application-User-Id: <YOUR_APP_USER_ID>"
+   ```
+
+5. [Get Verse](https://api.bible/api-reference#tag/verses/GET/bibles/{bibleId}/verses/{verseId})
 
    This endpoint provides functionality to find a single bible verse by a verse reference. Here's an example API call to get the World English Bible version of Galatians 2:20:
 
@@ -69,7 +89,7 @@ This server wraps the following API endpoints provided by API.Bible:
    --header "Application-User-Id: <YOUR_APP_USER_ID>"
    ```
 
-4. [Get Passage](https://api.bible/api-reference#tag/passages/GET/bibles/{bibleId}/passages/{passageId})
+6. [Get Passage](https://api.bible/api-reference#tag/passages/GET/bibles/{bibleId}/passages/{passageId})
 
    This endpoint provides functionality to find a single bible verse or multiple bible verses by a verse reference. Here's an example API call to get the World English Bible version of Psalm 23:1-6:
 
@@ -80,7 +100,7 @@ This server wraps the following API endpoints provided by API.Bible:
    --header "Application-User-Id: <YOUR_APP_USER_ID>"
    ```
 
-5. [Search](https://api.bible/api-reference#tag/search/GET/bibles/{bibleId}/search)
+7. [Search](https://api.bible/api-reference#tag/search/GET/bibles/{bibleId}/search)
 
    Here's an example API call to search the World English Bible version for the phrase "make disciples of all nations":
 

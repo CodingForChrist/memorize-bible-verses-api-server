@@ -1,12 +1,12 @@
 import { writeFile } from "node:fs/promises";
-import { getBooks } from "../services/api-bible/index.ts";
+import { listBooks } from "../services/api-bible/index.ts";
 
 const bible = {
   id: "b8ee27bcd1cae43a-01",
   abbreviationLocal: "NASB 1995",
 };
 
-const bookList = await getBooks(bible.id);
+const bookList = await listBooks(bible.id);
 
 const __dirname = import.meta.dirname;
 

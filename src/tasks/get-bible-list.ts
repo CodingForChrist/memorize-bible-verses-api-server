@@ -1,5 +1,5 @@
 import { writeFile } from "node:fs/promises";
-import { getBibles } from "../services/api-bible/index.ts";
+import { listBibles } from "../services/api-bible/index.ts";
 
 const biblesIds = [
   {
@@ -52,7 +52,7 @@ const biblesIds = [
   },
 ];
 
-const bibleList = await getBibles({
+const bibleList = await listBibles({
   includeFullDetails: false,
   language: "eng",
   ids: biblesIds.map((b) => b.id),
