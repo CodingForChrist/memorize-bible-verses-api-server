@@ -21,7 +21,7 @@ function mockResponse(status: number, body: unknown): Response {
   } as unknown as Response;
 }
 
-describe("getBibles()", () => {
+describe("listBibles()", () => {
   const mockedFetch = mock.fn(async (_url) =>
     mockResponse(200, bibleListFixtureData),
   );
@@ -33,7 +33,7 @@ describe("getBibles()", () => {
     const apiBibleClient = new ApiBibleClient({
       bibleClientFetch: mockedFetch,
     });
-    await apiBibleClient.getBibles();
+    await apiBibleClient.listBibles();
     assert.equal(mockedFetch.mock.calls.length, 1);
 
     const firstCall = mockedFetch.mock.calls[0];
@@ -47,7 +47,7 @@ describe("getBibles()", () => {
     const apiBibleClient = new ApiBibleClient({
       bibleClientFetch: mockedFetch,
     });
-    await apiBibleClient.getBibles({
+    await apiBibleClient.listBibles({
       language: "eng",
       ids: ["de4e12af7f28f599-02", "32664dc3288a28df-02"],
       includeFullDetails: true,
@@ -69,7 +69,7 @@ describe("getBibles()", () => {
     const apiBibleClient = new ApiBibleClient({
       bibleClientFetch: mockedFetch,
     });
-    await assert.rejects(async () => await apiBibleClient.getBibles(), {
+    await assert.rejects(async () => await apiBibleClient.listBibles(), {
       message: "Bad Request",
     });
   });
@@ -79,10 +79,10 @@ describe("getBibles()", () => {
       bibleClientFetch: mockedFetch,
     });
 
-    const cacheKey = "getBibles_{includeFullDetails:false,language:eng}";
+    const cacheKey = "listBibles_{includeFullDetails:false,language:eng}";
 
     assert.equal(apiBibleClient.cache.get(cacheKey), undefined);
-    await apiBibleClient.getBibles();
+    await apiBibleClient.listBibles();
 
     assert.equal(mockedFetch.mock.calls.length, 1);
     const firstCall = mockedFetch.mock.calls[0];
@@ -97,13 +97,13 @@ describe("getBibles()", () => {
     assert.deepEqual(apiBibleClient.cache.get(cacheKey), bibleListFixtureData);
 
     // should read value from cache instead of fetching from api
-    const cachedData = await apiBibleClient.getBibles();
+    const cachedData = await apiBibleClient.listBibles();
     assert.equal(mockedFetch.mock.calls.length, 0);
     assert.deepEqual(cachedData, bibleListFixtureData);
   });
 });
 
-describe("getBooks()", () => {
+describe("listBooks()", () => {
   const mockedFetch = mock.fn(async (_url) =>
     mockResponse(200, bookListFixtureData),
   );
@@ -115,7 +115,7 @@ describe("getBooks()", () => {
     const apiBibleClient = new ApiBibleClient({
       bibleClientFetch: mockedFetch,
     });
-    await apiBibleClient.getBooks(bible.id);
+    await apiBibleClient.listBooks(bible.id);
     assert.equal(mockedFetch.mock.calls.length, 1);
 
     const firstCall = mockedFetch.mock.calls[0];
@@ -129,7 +129,7 @@ describe("getBooks()", () => {
     const apiBibleClient = new ApiBibleClient({
       bibleClientFetch: mockedFetch,
     });
-    await apiBibleClient.getBooks(bible.id, {
+    await apiBibleClient.listBooks(bible.id, {
       includeChapters: true,
       includeChaptersAndSections: true,
     });
@@ -150,7 +150,7 @@ describe("getBooks()", () => {
     const apiBibleClient = new ApiBibleClient({
       bibleClientFetch: mockedFetch,
     });
-    await assert.rejects(async () => await apiBibleClient.getBooks(bible.id), {
+    await assert.rejects(async () => await apiBibleClient.listBooks(bible.id), {
       message: "Bad Request",
     });
   });
@@ -161,10 +161,10 @@ describe("getBooks()", () => {
     });
 
     const cacheKey =
-      "getBooks_b8ee27bcd1cae43a-01_{includeChapters:false,includeChaptersAndSections:false}";
+      "listBooks_b8ee27bcd1cae43a-01_{includeChapters:false,includeChaptersAndSections:false}";
 
     assert.equal(apiBibleClient.cache.get(cacheKey), undefined);
-    await apiBibleClient.getBooks(bible.id);
+    await apiBibleClient.listBooks(bible.id);
 
     assert.equal(mockedFetch.mock.calls.length, 1);
     const firstCall = mockedFetch.mock.calls[0];
@@ -179,7 +179,7 @@ describe("getBooks()", () => {
     assert.deepEqual(apiBibleClient.cache.get(cacheKey), bookListFixtureData);
 
     // should read value from cache instead of fetching from api
-    const cachedData = await apiBibleClient.getBooks(bible.id);
+    const cachedData = await apiBibleClient.listBooks(bible.id);
     assert.equal(mockedFetch.mock.calls.length, 0);
     assert.deepEqual(cachedData, bookListFixtureData);
   });

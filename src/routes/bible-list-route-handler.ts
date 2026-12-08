@@ -1,8 +1,8 @@
 import { z } from "zod/v4";
-import { getBibles } from "../services/api-bible/index.ts";
+import { listBibles } from "../services/api-bible/index.ts";
 import type { Request, Response } from "express";
 
-export default async function bibleRouteHandler(
+export default async function bibleListRouteHandler(
   request: Request,
   response: Response,
 ) {
@@ -15,6 +15,6 @@ export default async function bibleRouteHandler(
   });
 
   const trustedParameters = schema.parse(request.body);
-  const results = await getBibles(trustedParameters);
+  const results = await listBibles(trustedParameters);
   response.status(200).json(results);
 }

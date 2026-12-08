@@ -1,7 +1,9 @@
 import { Router } from "express";
 
-import bibleRouteHandler from "./bible-route-handler.ts";
-import bookRouteHandler from "./book-route-handler.ts";
+import bibleListRouteHandler from "./bible-list-route-handler.ts";
+import bookListRouteHandler from "./book-list-route-handler.ts";
+import chapterListRouteHandler from "./chapter-list-route-handler.ts";
+import verseListRouteHandler from "./verse-list-route-handler.ts";
 import healthCheckRouteHandler from "./health-check-route-handler.ts";
 import singleVerseRouteHandler from "./single-verse-route-handler.ts";
 import passageRouteHandler from "./passage-route-handler.ts";
@@ -19,8 +21,16 @@ router.get("/health", healthCheckRouteHandler);
 
 router.use(authorizationMiddleware);
 
-router.post("/api/v1/bibles", bibleRouteHandler);
-router.post("/api/v1/bibles/:bibleId/books", bookRouteHandler);
+router.post("/api/v1/bibles", bibleListRouteHandler);
+router.post("/api/v1/bibles/:bibleId/books", bookListRouteHandler);
+router.post(
+  "/api/v1/bibles/:bibleId/books/:bookId/chapters",
+  chapterListRouteHandler,
+);
+router.post(
+  "/api/v1/bibles/:bibleId/chapters/:chapterId/verses",
+  verseListRouteHandler,
+);
 router.post("/api/v1/bibles/:bibleId/search", searchRouteHandler);
 router.post(
   "/api/v1/bibles/:bibleId/verses/verse-reference",

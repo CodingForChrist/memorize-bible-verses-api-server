@@ -58,7 +58,7 @@ export class ApiBibleClient {
     return cacheValue;
   }
 
-  async getBibles(bibleListParameters: BibleListParams = {}) {
+  async listBibles(bibleListParameters: BibleListParams = {}) {
     if (this.isInMemoryMode) {
       logger.debug("bible list loaded from fixture data");
       return bibleListFixtureData;
@@ -70,8 +70,8 @@ export class ApiBibleClient {
       ...bibleListParameters,
     };
 
-    const cacheKey = `getBibles_${createCacheKey(parameters)}`;
-    const cacheValue = this.#getFromCache({ cacheKey, logLabel: "getBibles" });
+    const cacheKey = `listBibles_${createCacheKey(parameters)}`;
+    const cacheValue = this.#getFromCache({ cacheKey, logLabel: "listBibles" });
 
     if (cacheValue) {
       return cacheValue;
@@ -82,21 +82,50 @@ export class ApiBibleClient {
     return jsonData;
   }
 
-  async getBooks(bibleId: string, bookListParameters: BookListParams = {}) {
+  async listBooks(bibleId: string, bookListParameters: BookListParams = {}) {
     const parameters = {
       includeChapters: false,
       includeChaptersAndSections: false,
       ...bookListParameters,
     };
 
-    const cacheKey = `getBooks_${bibleId}_${createCacheKey(parameters)}`;
-    const cacheValue = this.#getFromCache({ cacheKey, logLabel: "getBooks" });
+    const cacheKey = `listBooks_${bibleId}_${createCacheKey(parameters)}`;
+    const cacheValue = this.#getFromCache({ cacheKey, logLabel: "listBooks" });
 
     if (cacheValue) {
       return cacheValue;
     }
 
     const jsonData = await this.bibleClient.books.list(bibleId, parameters);
+    this.cache.set(cacheKey, jsonData);
+    return jsonData;
+  }
+
+  async listChapters(bibleId: string, bookId: string) {
+    const cacheKey = `listChapters_${bibleId}_${bookId}`;
+    const cacheValue = this.#getFromCache({
+      cacheKey,
+      logLabel: "listChapters",
+    });
+
+    if (cacheValue) {
+      return cacheValue;
+    }
+
+    const jsonData = await this.bibleClient.chapters.list(bibleId, bookId);
+    this.cache.set(cacheKey, jsonData);
+    return jsonData;
+  }
+
+  async listVerses(bibleId: string, chapterId: string) {
+    const cacheKey = `listVerses_${bibleId}_${chapterId}`;
+    const cacheValue = this.#getFromCache({ cacheKey, logLabel: "listVerses" });
+
+    if (cacheValue) {
+      return cacheValue;
+    }
+
+    const jsonData = await this.bibleClient.verses.list(bibleId, chapterId);
     this.cache.set(cacheKey, jsonData);
     return jsonData;
   }
