@@ -2,14 +2,14 @@ import { describe, test } from "node:test";
 import assert from "node:assert/strict";
 
 async function fetchAllAwanaBooks(
-  queryParameters: Record<string, string> = {},
+  queryParameters: Record<string, string | boolean> = {},
 ) {
   const appUserId = process.env.APPLICATION_USER_ID as string;
   const baseUrl = process.env.BASE_URL as string;
   const url = new URL(`${baseUrl}/api/v1/awana-books`);
 
   for (const [key, value] of Object.entries(queryParameters)) {
-    url.searchParams.set(key, value);
+    url.searchParams.set(key, String(value));
   }
 
   const response = await fetch(url, {
@@ -24,14 +24,14 @@ async function fetchAllAwanaBooks(
 
 async function fetchAwanaBook(
   bookId: string,
-  queryParameters: Record<string, string> = {},
+  queryParameters: Record<string, string | boolean> = {},
 ) {
   const appUserId = process.env.APPLICATION_USER_ID as string;
   const baseUrl = process.env.BASE_URL as string;
   const url = new URL(`${baseUrl}/api/v1/awana-books/${bookId}`);
 
   for (const [key, value] of Object.entries(queryParameters)) {
-    url.searchParams.set(key, value);
+    url.searchParams.set(key, String(value));
   }
 
   const response = await fetch(url, {
@@ -47,7 +47,7 @@ async function fetchAwanaBook(
 describe("Get Awana Books Endpoint", () => {
   test("should successfully return all awana books", async () => {
     const response = await fetchAllAwanaBooks({
-      includeVerses: "false",
+      includeVerses: false,
     });
 
     const body = await response.json();
@@ -70,7 +70,7 @@ describe("Get Awana Books Endpoint", () => {
   test("should successfully return a single awana book", async () => {
     const bookId = "tt-mission-agents-of-grace-kids-handbook";
     const response = await fetchAwanaBook(bookId, {
-      includeVerses: "true",
+      includeVerses: true,
     });
 
     const body = await response.json();

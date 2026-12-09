@@ -2,7 +2,7 @@ import { describe, test } from "node:test";
 import assert from "node:assert/strict";
 
 async function fetchBibles(
-  queryParameters: Record<string, string | string[]> = {},
+  queryParameters: Record<string, string | string[] | boolean> = {},
 ) {
   const appUserId = process.env.APPLICATION_USER_ID as string;
   const baseUrl = process.env.BASE_URL as string;
@@ -14,7 +14,7 @@ async function fetchBibles(
         url.searchParams.append(key, valueFromArray);
       }
     } else {
-      url.searchParams.set(key, value);
+      url.searchParams.set(key, String(value));
     }
   }
 
@@ -32,7 +32,7 @@ describe("Get Bibles Endpoint", () => {
   test("should successfully return all bibles", async () => {
     const response = await fetchBibles({
       language: "eng",
-      includeFullDetails: "false",
+      includeFullDetails: false,
     });
 
     const body = await response.json();
