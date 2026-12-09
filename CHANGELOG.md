@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.0.0](https://github.com/CodingForChrist/memorize-bible-verses-api-server/compare/v1.22.0...v2.0.0) (2026-12-09)
+
+
+### ⚠ BREAKING CHANGES
+
+* prefer get requests ([#252](https://github.com/CodingForChrist/memorize-bible-verses-api-server/issues/252))
+
+### Features
+
+* add endpoints for listing chapters and verses ([#249](https://github.com/CodingForChrist/memorize-bible-verses-api-server/issues/249)) ([f022010](https://github.com/CodingForChrist/memorize-bible-verses-api-server/commit/f022010c20e55a4184c591219527d49a06ff87fa))
+* prefer get requests ([#252](https://github.com/CodingForChrist/memorize-bible-verses-api-server/issues/252)) ([acc3a72](https://github.com/CodingForChrist/memorize-bible-verses-api-server/commit/acc3a72d67922df4b4f423c922d4f5289f9de24d))
+
 ## [1.22.0](https://github.com/CodingForChrist/memorize-bible-verses-api-server/compare/v1.21.1...v1.22.0) (2026-11-17)
 
 
