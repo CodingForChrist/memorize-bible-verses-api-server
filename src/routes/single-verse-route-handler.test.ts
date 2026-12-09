@@ -122,11 +122,15 @@ describe("singleVerseRouteHandler", () => {
 
     assert.equal(response.status, 400);
     assert.equal(response.body.error, "Bad Request");
-    assert.equal(
-      response.body.errorDescription,
-      '✖ Invalid option: expected one of "html"|"json"|"text"\n  → at contentType' +
-        "\n✖ Invalid input: expected boolean, received string\n  → at includeNotes" +
-        "\n✖ Invalid input: expected boolean, received string\n  → at includeTitles",
-    );
+    const expectedError = [
+      '✖ Invalid option: expected one of "html"|"json"|"text"',
+      "  → at contentType",
+      '✖ Invalid option: expected one of "true"|"1"|"yes"|"on"|"y"|"enabled"|"false"|"0"|"no"|"off"|"n"|"disabled"',
+      "  → at includeNotes",
+      '✖ Invalid option: expected one of "true"|"1"|"yes"|"on"|"y"|"enabled"|"false"|"0"|"no"|"off"|"n"|"disabled"',
+      "  → at includeTitles",
+    ].join("\n");
+
+    assert.equal(response.body.errorDescription, expectedError);
   });
 });

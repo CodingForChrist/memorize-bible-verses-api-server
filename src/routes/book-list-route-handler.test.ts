@@ -93,10 +93,16 @@ describe("bookRouteHandler", () => {
 
     assert.equal(response.status, 400);
     assert.equal(response.body.error, "Bad Request");
-    assert.equal(
-      response.body.errorDescription,
-      "✖ Invalid input: expected boolean, received string\n  → at includeChapters" +
-        "\n✖ Invalid input: expected boolean, received string\n  → at includeChaptersAndSections",
-    );
+
+    const expectedError = [
+      '✖ Invalid option: expected one of "true"|"1"|"yes"|"on"|"y"|"enabled"|"false"|"0"|"no"|"off"|"n"|"disabled"',
+      "  → at includeChapters",
+      '✖ Invalid option: expected one of "true"|"1"|"yes"|"on"|"y"|"enabled"|"false"|"0"|"no"|"off"|"n"|"disabled"',
+      "  → at includeChaptersAndSections",
+    ].join("\n");
+
+    assert.equal(response.body.errorDescription, expectedError);
+
+    assert.equal(response.body.errorDescription, expectedError);
   });
 });

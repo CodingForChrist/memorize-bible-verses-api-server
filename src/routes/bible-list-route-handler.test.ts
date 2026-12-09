@@ -80,10 +80,14 @@ describe("bibleRouteHandler", () => {
 
     assert.equal(response.status, 400);
     assert.equal(response.body.error, "Bad Request");
-    assert.equal(
-      response.body.errorDescription,
-      "✖ Too big: expected string to have exactly 3 characters\n  → at language" +
-        "\n✖ Invalid input: expected boolean, received string\n  → at includeFullDetails",
-    );
+
+    const expectedError = [
+      "✖ Too big: expected string to have exactly 3 characters",
+      "  → at language",
+      '✖ Invalid option: expected one of "true"|"1"|"yes"|"on"|"y"|"enabled"|"false"|"0"|"no"|"off"|"n"|"disabled"',
+      "  → at includeFullDetails",
+    ].join("\n");
+
+    assert.equal(response.body.errorDescription, expectedError);
   });
 });
