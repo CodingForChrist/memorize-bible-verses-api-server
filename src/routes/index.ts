@@ -55,6 +55,6 @@ router.get(
   `${apiBasePath}/verse-of-the-day/verse-list`,
   verseOfTheDayVerseListRouteHandler,
 );
-router.get(`${apiBasePath}/awana-books/:awanaBookId`, awanaBookRouteHandler);
+router.get(`${apiBasePath}/awana-books{/:awanaBookId}`, awanaBookRouteHandler);
 
 export default router;

@@ -13,7 +13,7 @@ export default async function chapterListRouteHandler(
 
   const { bibleId: trustedBibleId, bookId: trustedBookId } = schema.parse({
     ...request.params,
-    ...request.body,
+    ...request.query,
   });
 
   const results = await listChapters(trustedBibleId, trustedBookId);

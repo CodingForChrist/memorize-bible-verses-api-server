@@ -18,7 +18,7 @@ export default async function searchRouteHandler(
 
   const { bibleId: trustedBibleId, ...trustedParameters } = schema.parse({
     ...request.params,
-    ...request.body,
+    ...request.query,
   });
 
   const results = await searchForVerses(trustedBibleId, trustedParameters);

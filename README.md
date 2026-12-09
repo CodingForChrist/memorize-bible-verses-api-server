@@ -41,9 +41,11 @@ This server wraps the following API endpoints provided by API.Bible:
    Here's an example API call that gets the details for two Bible IDs:
 
    ```bash
-   curl http://localhost:4000/api/v1/bibles --request POST \
-   --data '{"language": "eng", "ids": ["de4e12af7f28f599-02", "32664dc3288a28df-02"], "includeFullDetails": true}' \
-   --header "Content-Type: application/json" \
+   curl --get "http://localhost:4000/api/v1/bibles" \
+   --data-urlencode "language=eng" \
+   --data-urlencode "ids=de4e12af7f28f599-02" \
+   --data-urlencode "ids=32664dc3288a28df-02" \
+   --data-urlencode "includeFullDetails=true" \
    --header "Application-User-Id: <YOUR_APP_USER_ID>"
    ```
 
@@ -52,9 +54,8 @@ This server wraps the following API endpoints provided by API.Bible:
    Here's an example API call to get the books of the bible for the World English Bible translation:
 
    ```bash
-   curl http://localhost:4000/api/v1/bibles/32664dc3288a28df-02/books --request POST \
-   --data '{"includeChapters": true}' \
-   --header "Content-Type: application/json" \
+   curl --get "http://localhost:4000/api/v1/bibles/32664dc3288a28df-02/books" \
+   --data-urlencode "includeChapters=true" \
    --header "Application-User-Id: <YOUR_APP_USER_ID>"
    ```
 
@@ -63,7 +64,7 @@ This server wraps the following API endpoints provided by API.Bible:
    Here's an example API call to get the chapters in the book of Genesis for the World English Bible translation:
 
    ```bash
-   curl http://localhost:4000/api/v1/bibles/32664dc3288a28df-02/books/GEN/chapters --request POST \
+   curl --get http://localhost:4000/api/v1/bibles/32664dc3288a28df-02/books/GEN/chapters \
    --header "Content-Type: application/json" \
    --header "Application-User-Id: <YOUR_APP_USER_ID>"
    ```
@@ -73,7 +74,7 @@ This server wraps the following API endpoints provided by API.Bible:
    Here's an example API call to get the verses in Genesis chapter 1 for the World English Bible translation:
 
    ```bash
-   curl http://localhost:4000/api/v1/bibles/32664dc3288a28df-02/chapters/GEN.1/verses --request POST \
+   curl --get http://localhost:4000/api/v1/bibles/32664dc3288a28df-02/chapters/GEN.1/verses \
    --header "Content-Type: application/json" \
    --header "Application-User-Id: <YOUR_APP_USER_ID>"
    ```
@@ -83,8 +84,8 @@ This server wraps the following API endpoints provided by API.Bible:
    This endpoint provides functionality to find a single bible verse by a verse reference. Here's an example API call to get the World English Bible version of Galatians 2:20:
 
    ```bash
-   curl http://localhost:4000/api/v1/bibles/32664dc3288a28df-02/verses/verse-reference --request POST \
-   --data '{"verseReference": "Galatians 2:20"}' \
+   curl --get http://localhost:4000/api/v1/bibles/32664dc3288a28df-02/verses/verse-reference \
+   --data-urlencode "verseReference=Galatians 2:20" \
    --header "Content-Type: application/json" \
    --header "Application-User-Id: <YOUR_APP_USER_ID>"
    ```
@@ -94,8 +95,8 @@ This server wraps the following API endpoints provided by API.Bible:
    This endpoint provides functionality to find a single bible verse or multiple bible verses by a verse reference. Here's an example API call to get the World English Bible version of Psalm 23:1-6:
 
    ```bash
-   curl http://localhost:4000/api/v1/bibles/32664dc3288a28df-02/passages/verse-reference --request POST \
-   --data '{"verseReference": "Psalm 23:1-6"}' \
+   curl --get http://localhost:4000/api/v1/bibles/32664dc3288a28df-02/passages/verse-reference \
+   --data-urlencode "verseReference=Psalm 23:1-6" \
    --header "Content-Type: application/json" \
    --header "Application-User-Id: <YOUR_APP_USER_ID>"
    ```
@@ -105,8 +106,8 @@ This server wraps the following API endpoints provided by API.Bible:
    Here's an example API call to search the World English Bible version for the phrase "make disciples of all nations":
 
    ```bash
-   curl http://localhost:4000/api/v1/bibles/32664dc3288a28df-02/search --request POST \
-   --data '{"query": "make disciples of all nations"}' \
+   curl --get http://localhost:4000/api/v1/bibles/32664dc3288a28df-02/search \
+   --data-urlencode "query=make disciples of all nations" \
    --header "Content-Type: application/json" \
    --header "Application-User-Id: <YOUR_APP_USER_ID>"
    ```
@@ -120,8 +121,8 @@ This server also provides custom endpoints for returning verse collections.
 The verse of the day endpoint returns a bible verse based on the date passed in. For example, here's the verse of the day for January 1st using the World English Bible translation:
 
 ```bash
-curl http://localhost:4000/api/v1/bibles/32664dc3288a28df-02/verse-of-the-day --request POST \
---data '{"date": "2026-01-01T11:00:00+05:00"}' \
+curl --get http://localhost:4000/api/v1/bibles/32664dc3288a28df-02/verse-of-the-day \
+--data-urlencode "date=2026-01-01T11:00:00+05:00" \
 --header "Content-Type: application/json" \
 --header "Application-User-Id: <YOUR_APP_USER_ID>"
 ```
@@ -129,8 +130,8 @@ curl http://localhost:4000/api/v1/bibles/32664dc3288a28df-02/verse-of-the-day --
 This verse-list endpoint will return the full list of verse references for each day of the year.
 
 ```bash
-curl http://localhost:4000/api/v1/verse-of-the-day/verse-list --request POST \
---data '{"year": "2026"}' \
+curl --get http://localhost:4000/api/v1/verse-of-the-day/verse-list \
+--data-urlencode "year=2026" \
 --header "Content-Type: application/json" \
 --header "Application-User-Id: <YOUR_APP_USER_ID>"
 ```
@@ -140,8 +141,8 @@ curl http://localhost:4000/api/v1/verse-of-the-day/verse-list --request POST \
 The Awana books endpoint returns memory verses for the [Awana Club](https://clubs.awana.org/) books. For example, here are the memory verses for the [Agents of Grace book](https://store.awana.org/product/new-tt-mission-agents-of-grace-kids-handbook):
 
 ```bash
-curl http://localhost:4000/api/v1/awana-books/tt-mission-agents-of-grace-kids-handbook --request POST \
---data '{"includeVerses": true}' \
+curl --get http://localhost:4000/api/v1/awana-books/tt-mission-agents-of-grace-kids-handbook \
+--data-urlencode "includeVerses=true" \
 --header "Content-Type: application/json" \
---header "Application-User-Id: memorize_bible_verses_web_app"
+--header "Application-User-Id: <YOUR_APP_USER_ID>"
 ```

@@ -10,8 +10,14 @@ export default async function bibleListRouteHandler(
     language: z.string().length(3).optional(),
     abbreviation: z.string().optional(),
     name: z.string().optional(),
-    ids: z.string().array().optional(),
-    includeFullDetails: z.union([z.boolean(), z.stringbool()]).optional(),
+    includeFullDetails: z.stringbool().optional(),
+    ids: z
+      .union([z.string(), z.string().array()])
+      .optional()
+      .transform((value) => {
+        if (value === undefined) return;
+        return Array.isArray(value) ? value : [value];
+      }),
   });
 
   const trustedParameters = schema.parse(request.query);

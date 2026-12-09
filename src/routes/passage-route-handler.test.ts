@@ -38,7 +38,7 @@ describe("passageRouteHandler", () => {
 
     app = express();
     app.use(express.json());
-    app.post(
+    app.get(
       "/api/v1/bibles/:bibleId/passages/verse-reference",
       passageRouteHandler,
     );

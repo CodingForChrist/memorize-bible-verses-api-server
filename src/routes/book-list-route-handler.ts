@@ -8,8 +8,8 @@ export default async function bookListRouteHandler(
 ) {
   const schema = z.object({
     bibleId: z.string().min(4).max(40),
-    includeChapters: z.boolean().optional(),
-    includeChaptersAndSections: z.boolean().optional(),
+    includeChapters: z.stringbool().optional(),
+    includeChaptersAndSections: z.stringbool().optional(),
   });
 
   const { bibleId: trustedBibleId, ...trustedParameters } = schema.parse({
