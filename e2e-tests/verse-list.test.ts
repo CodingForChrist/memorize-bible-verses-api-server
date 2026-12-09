@@ -1,21 +1,29 @@
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
 
-const appUserId = process.env.APPLICATION_USER_ID as string;
-const baseUrl = process.env.BASE_URL as string;
-const urlForVerseListEndpoint = `${baseUrl}/api/v1/verse-of-the-day/verse-list`;
+async function fetchVerseList(queryParameters: Record<string, string> = {}) {
+  const appUserId = process.env.APPLICATION_USER_ID as string;
+  const baseUrl = process.env.BASE_URL as string;
+  const url = new URL(`${baseUrl}/api/v1/verse-of-the-day/verse-list`);
+
+  for (const [key, value] of Object.entries(queryParameters)) {
+    url.searchParams.set(key, value);
+  }
+
+  const response = await fetch(url, {
+    headers: {
+      "Content-Type": "application/json",
+      "Application-User-Id": appUserId,
+    },
+  });
+
+  return response;
+}
 
 describe("Verse List Endpoint", () => {
   test("should successfully return verses for 2026", async () => {
-    const response = await fetch(urlForVerseListEndpoint, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Application-User-Id": appUserId,
-      },
-      body: JSON.stringify({
-        year: "2026",
-      }),
+    const response = await fetchVerseList({
+      year: "2026",
     });
 
     const body = await response.json();
@@ -28,16 +36,9 @@ describe("Verse List Endpoint", () => {
   });
 
   test("should error for an invalid year", async () => {
-    const response = await fetch(urlForVerseListEndpoint, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Application-User-Id": appUserId,
-      },
-      body: JSON.stringify({
-        // old unsupported year
-        year: "2020",
-      }),
+    const response = await fetchVerseList({
+      // old unsupported year
+      year: "2020",
     });
 
     const body = await response.json();

@@ -14,12 +14,12 @@ export default async function awanaBookRouteHandler(
         "tt-mission-discovery-of-grace-kids-handbook",
       ])
       .optional(),
-    includeVerses: z.boolean().default(false),
+    includeVerses: z.stringbool().default(false),
   });
 
   const { awanaBookId, includeVerses } = schema.parse({
     ...request.params,
-    ...request.body,
+    ...request.query,
   });
 
   const data = awanaBookId

@@ -10,11 +10,17 @@ export default async function bibleListRouteHandler(
     language: z.string().length(3).optional(),
     abbreviation: z.string().optional(),
     name: z.string().optional(),
-    ids: z.string().array().optional(),
-    includeFullDetails: z.boolean().optional(),
+    includeFullDetails: z.stringbool().optional(),
+    ids: z
+      .union([z.string(), z.string().array()])
+      .optional()
+      .transform((value) => {
+        if (value === undefined) return;
+        return Array.isArray(value) ? value : [value];
+      }),
   });
 
-  const trustedParameters = schema.parse(request.body);
+  const trustedParameters = schema.parse(request.query);
   const results = await listBibles(trustedParameters);
   response.status(200).json(results);
 }

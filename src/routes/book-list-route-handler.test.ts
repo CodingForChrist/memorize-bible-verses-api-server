@@ -41,14 +41,14 @@ describe("bookRouteHandler", () => {
 
     app = express();
     app.use(express.json());
-    app.post("/api/v1/bibles/:bibleId/books", bookRouteHandler);
+    app.get("/api/v1/bibles/:bibleId/books", bookRouteHandler);
     app.use(errorMiddleware);
   });
 
   test("should return 200 with minimal required input", async () => {
     const response = await request(app)
-      .post("/api/v1/bibles/32664dc3288a28df-02/books")
-      .send({});
+      .get("/api/v1/bibles/32664dc3288a28df-02/books")
+      .query({});
 
     assert.equal(response.status, 200);
     assert.equal(Array.isArray(response.body.data), true);
@@ -59,10 +59,10 @@ describe("bookRouteHandler", () => {
 
   test("should return 200 with optional input", async () => {
     const response = await request(app)
-      .post("/api/v1/bibles/32664dc3288a28df-02/books")
-      .send({
-        includeChapters: true,
-        includeChaptersAndSections: false,
+      .get("/api/v1/bibles/32664dc3288a28df-02/books")
+      .query({
+        includeChapters: "true",
+        includeChaptersAndSections: "false",
       });
 
     assert.equal(response.status, 200);
@@ -73,7 +73,7 @@ describe("bookRouteHandler", () => {
   });
 
   test("should return 400 for invalid bible id", async () => {
-    const response = await request(app).post("/api/v1/bibles/1/books").send({});
+    const response = await request(app).get("/api/v1/bibles/1/books").query({});
 
     assert.equal(response.status, 400);
     assert.equal(response.body.error, "Bad Request");
@@ -83,20 +83,26 @@ describe("bookRouteHandler", () => {
     );
   });
 
-  test("should return 400 for invalid POST body", async () => {
+  test("should return 400 for invalid GET parameters", async () => {
     const response = await request(app)
-      .post("/api/v1/bibles/32664dc3288a28df-02/books")
-      .send({
+      .get("/api/v1/bibles/32664dc3288a28df-02/books")
+      .query({
         includeChapters: "invalid data",
         includeChaptersAndSections: "invalid data",
       });
 
     assert.equal(response.status, 400);
     assert.equal(response.body.error, "Bad Request");
-    assert.equal(
-      response.body.errorDescription,
-      "✖ Invalid input: expected boolean, received string\n  → at includeChapters" +
-        "\n✖ Invalid input: expected boolean, received string\n  → at includeChaptersAndSections",
-    );
+
+    const expectedError = [
+      '✖ Invalid option: expected one of "true"|"1"|"yes"|"on"|"y"|"enabled"|"false"|"0"|"no"|"off"|"n"|"disabled"',
+      "  → at includeChapters",
+      '✖ Invalid option: expected one of "true"|"1"|"yes"|"on"|"y"|"enabled"|"false"|"0"|"no"|"off"|"n"|"disabled"',
+      "  → at includeChaptersAndSections",
+    ].join("\n");
+
+    assert.equal(response.body.errorDescription, expectedError);
+
+    assert.equal(response.body.errorDescription, expectedError);
   });
 });

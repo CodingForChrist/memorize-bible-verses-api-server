@@ -22,12 +22,11 @@ export default async function passageRouteHandler(
           }
         }),
       contentType: z.enum(["html", "json", "text"]).optional(),
-      includeNotes: z.boolean().optional(),
-      includeTitles: z.boolean().optional(),
-      includeChapterNumbers: z.boolean().optional(),
-      includeVerseNumbers: z.boolean().optional(),
-      includeVerseSpans: z.boolean().optional(),
-      parallels: z.string().array().optional(),
+      includeNotes: z.stringbool().optional(),
+      includeTitles: z.stringbool().optional(),
+      includeChapterNumbers: z.stringbool().optional(),
+      includeVerseNumbers: z.stringbool().optional(),
+      includeVerseSpans: z.stringbool().optional(),
     })
     .transform(({ verseReference, ...rest }) => {
       const passageId = transformVerseReferenceToPassageId(verseReference);
@@ -43,7 +42,7 @@ export default async function passageRouteHandler(
     ...trustedParameters
   } = schema.parse({
     ...request.params,
-    ...request.body,
+    ...request.query,
   });
 
   const results = await getPassage(

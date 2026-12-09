@@ -14,7 +14,7 @@ export default async function verseListRouteHandler(
   const { bibleId: trustedBibleId, chapterId: trustedChapterId } = schema.parse(
     {
       ...request.params,
-      ...request.body,
+      ...request.query,
     },
   );
 

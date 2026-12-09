@@ -1,23 +1,33 @@
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
 
-const appUserId = process.env.APPLICATION_USER_ID as string;
-const baseUrl = process.env.BASE_URL as string;
-// Berean Standard Bible (BSB)
-const urlForGetPassageEndpoint = `${baseUrl}/api/v1/bibles/bba9f40183526463-01/passages/verse-reference`;
+async function fetchPassage(queryParameters: Record<string, string> = {}) {
+  const appUserId = process.env.APPLICATION_USER_ID as string;
+  const baseUrl = process.env.BASE_URL as string;
+  // Berean Standard Bible (BSB)
+  const url = new URL(
+    `${baseUrl}/api/v1/bibles/bba9f40183526463-01/passages/verse-reference`,
+  );
 
-describe("Get Passages Endpoint", () => {
+  for (const [key, value] of Object.entries(queryParameters)) {
+    url.searchParams.set(key, value);
+  }
+
+  const response = await fetch(url, {
+    headers: {
+      "Content-Type": "application/json",
+      "Application-User-Id": appUserId,
+    },
+  });
+
+  return response;
+}
+
+describe("Get Passage Endpoint", () => {
   test("should successfully return 2 Corinthians 5:17", async () => {
-    const response = await fetch(urlForGetPassageEndpoint, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Application-User-Id": appUserId,
-      },
-      body: JSON.stringify({
-        verseReference: "2 Corinthians 5:17",
-        contentType: "text",
-      }),
+    const response = await fetchPassage({
+      verseReference: "2 Corinthians 5:17",
+      contentType: "text",
     });
 
     const body = await response.json();
@@ -35,16 +45,9 @@ describe("Get Passages Endpoint", () => {
   });
 
   test("should error for an invalid verse range", async () => {
-    const response = await fetch(urlForGetPassageEndpoint, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Application-User-Id": appUserId,
-      },
-      body: JSON.stringify({
-        verseReference: "2 Corinthians 5:17-10",
-        contentType: "text",
-      }),
+    const response = await fetchPassage({
+      verseReference: "2 Corinthians 5:17-10",
+      contentType: "text",
     });
 
     const body = await response.json();
@@ -61,16 +64,9 @@ describe("Get Passages Endpoint", () => {
   });
 
   test("should error for a misspelled book name", async () => {
-    const response = await fetch(urlForGetPassageEndpoint, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Application-User-Id": appUserId,
-      },
-      body: JSON.stringify({
-        verseReference: "2 MisspelledBookName 5:17",
-        contentType: "text",
-      }),
+    const response = await fetchPassage({
+      verseReference: "2 MisspelledBookName 5:17",
+      contentType: "text",
     });
 
     const body = await response.json();
@@ -87,17 +83,10 @@ describe("Get Passages Endpoint", () => {
   });
 
   test("should error for a verse not found", async () => {
-    const response = await fetch(urlForGetPassageEndpoint, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Application-User-Id": appUserId,
-      },
-      body: JSON.stringify({
-        // This verse does not exist, so it should return a 404 error
-        verseReference: "2 Corinthians 5:99",
-        contentType: "text",
-      }),
+    const response = await fetchPassage({
+      // This verse does not exist, so it should return a 404 error
+      verseReference: "2 Corinthians 5:99",
+      contentType: "text",
     });
 
     const body = await response.json();

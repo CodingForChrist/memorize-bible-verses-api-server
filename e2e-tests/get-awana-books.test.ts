@@ -1,22 +1,53 @@
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
 
-const appUserId = process.env.APPLICATION_USER_ID as string;
-const baseUrl = process.env.BASE_URL as string;
+async function fetchAllAwanaBooks(
+  queryParameters: Record<string, string | boolean> = {},
+) {
+  const appUserId = process.env.APPLICATION_USER_ID as string;
+  const baseUrl = process.env.BASE_URL as string;
+  const url = new URL(`${baseUrl}/api/v1/awana-books`);
 
-const urlForGetAwanaBooksEndpoint = `${baseUrl}/api/v1/awana-books`;
+  for (const [key, value] of Object.entries(queryParameters)) {
+    url.searchParams.set(key, String(value));
+  }
+
+  const response = await fetch(url, {
+    headers: {
+      "Content-Type": "application/json",
+      "Application-User-Id": appUserId,
+    },
+  });
+
+  return response;
+}
+
+async function fetchAwanaBook(
+  bookId: string,
+  queryParameters: Record<string, string | boolean> = {},
+) {
+  const appUserId = process.env.APPLICATION_USER_ID as string;
+  const baseUrl = process.env.BASE_URL as string;
+  const url = new URL(`${baseUrl}/api/v1/awana-books/${bookId}`);
+
+  for (const [key, value] of Object.entries(queryParameters)) {
+    url.searchParams.set(key, String(value));
+  }
+
+  const response = await fetch(url, {
+    headers: {
+      "Content-Type": "application/json",
+      "Application-User-Id": appUserId,
+    },
+  });
+
+  return response;
+}
 
 describe("Get Awana Books Endpoint", () => {
   test("should successfully return all awana books", async () => {
-    const response = await fetch(urlForGetAwanaBooksEndpoint, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Application-User-Id": appUserId,
-      },
-      body: JSON.stringify({
-        includeVerses: false,
-      }),
+    const response = await fetchAllAwanaBooks({
+      includeVerses: false,
     });
 
     const body = await response.json();
@@ -38,15 +69,8 @@ describe("Get Awana Books Endpoint", () => {
 
   test("should successfully return a single awana book", async () => {
     const bookId = "tt-mission-agents-of-grace-kids-handbook";
-    const response = await fetch(`${urlForGetAwanaBooksEndpoint}/${bookId}`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Application-User-Id": appUserId,
-      },
-      body: JSON.stringify({
-        includeVerses: true,
-      }),
+    const response = await fetchAwanaBook(bookId, {
+      includeVerses: true,
     });
 
     const body = await response.json();
@@ -61,16 +85,7 @@ describe("Get Awana Books Endpoint", () => {
   });
 
   test("should error for an invalid awana book id", async () => {
-    const response = await fetch(
-      `${urlForGetAwanaBooksEndpoint}/invalid-book-id`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Application-User-Id": appUserId,
-        },
-      },
-    );
+    const response = await fetchAwanaBook("invalid-book-id");
 
     const body = await response.json();
 

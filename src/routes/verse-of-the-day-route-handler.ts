@@ -15,7 +15,7 @@ export default async function verseOfTheDayRouteHandler(
 
   const { bibleId, date } = schema.parse({
     ...request.params,
-    ...request.body,
+    ...request.query,
   });
 
   const { verseReference, dayOfTheYear, formattedDate } =

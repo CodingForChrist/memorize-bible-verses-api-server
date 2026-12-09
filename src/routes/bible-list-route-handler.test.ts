@@ -38,12 +38,12 @@ describe("bibleRouteHandler", () => {
 
     app = express();
     app.use(express.json());
-    app.post("/api/v1/bibles", bibleRouteHandler);
+    app.get("/api/v1/bibles", bibleRouteHandler);
     app.use(errorMiddleware);
   });
 
   test("should return 200 with minimal required input", async () => {
-    const response = await request(app).post("/api/v1/bibles").send({});
+    const response = await request(app).get("/api/v1/bibles").query({});
 
     assert.equal(response.status, 200);
     assert.equal(Array.isArray(response.body.data), true);
@@ -54,14 +54,14 @@ describe("bibleRouteHandler", () => {
 
   test("should return 200 with optional input", async () => {
     const response = await request(app)
-      .post("/api/v1/bibles")
-      .send({
+      .get("/api/v1/bibles")
+      .query({
         ids: [
           "bba9f40183526463-01",
           "de4e12af7f28f599-02",
           "b8ee27bcd1cae43a-01",
         ],
-        includeFullDetails: true,
+        includeFullDetails: "true",
         language: "eng",
       });
 
@@ -72,18 +72,22 @@ describe("bibleRouteHandler", () => {
     assert.equal(firstBible.name, "Berean Standard Bible");
   });
 
-  test("should return 400 for invalid POST body", async () => {
-    const response = await request(app).post("/api/v1/bibles").send({
+  test("should return 400 for invalid GET parameters", async () => {
+    const response = await request(app).get("/api/v1/bibles").query({
       includeFullDetails: "invalid data",
       language: "english", // should be 3-letter code
     });
 
     assert.equal(response.status, 400);
     assert.equal(response.body.error, "Bad Request");
-    assert.equal(
-      response.body.errorDescription,
-      "✖ Too big: expected string to have exactly 3 characters\n  → at language" +
-        "\n✖ Invalid input: expected boolean, received string\n  → at includeFullDetails",
-    );
+
+    const expectedError = [
+      "✖ Too big: expected string to have exactly 3 characters",
+      "  → at language",
+      '✖ Invalid option: expected one of "true"|"1"|"yes"|"on"|"y"|"enabled"|"false"|"0"|"no"|"off"|"n"|"disabled"',
+      "  → at includeFullDetails",
+    ].join("\n");
+
+    assert.equal(response.body.errorDescription, expectedError);
   });
 });

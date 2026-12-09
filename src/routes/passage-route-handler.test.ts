@@ -38,7 +38,7 @@ describe("passageRouteHandler", () => {
 
     app = express();
     app.use(express.json());
-    app.post(
+    app.get(
       "/api/v1/bibles/:bibleId/passages/verse-reference",
       passageRouteHandler,
     );
@@ -47,8 +47,8 @@ describe("passageRouteHandler", () => {
 
   test("should return 200 with minimal required input", async () => {
     const response = await request(app)
-      .post("/api/v1/bibles/bba9f40183526463-01/passages/verse-reference")
-      .send({ verseReference: "Acts 3:14-15" });
+      .get("/api/v1/bibles/bba9f40183526463-01/passages/verse-reference")
+      .query({ verseReference: "Acts 3:14-15" });
 
     assert.equal(response.status, 200);
     assert.equal(typeof response.body.data, "object");
@@ -59,14 +59,14 @@ describe("passageRouteHandler", () => {
 
   test("should return 200 with optional input", async () => {
     const response = await request(app)
-      .post("/api/v1/bibles/bba9f40183526463-01/passages/verse-reference")
-      .send({
+      .get("/api/v1/bibles/bba9f40183526463-01/passages/verse-reference")
+      .query({
         verseReference: "Acts 3:14-15",
         contentType: "html",
-        includeNotes: true,
-        includeTitles: true,
-        includeChapterNumbers: true,
-        includeVerseNumbers: true,
+        includeNotes: "true",
+        includeTitles: "true",
+        includeChapterNumbers: "true",
+        includeVerseNumbers: "true",
       });
 
     assert.equal(response.status, 200);
@@ -78,8 +78,8 @@ describe("passageRouteHandler", () => {
 
   test("should return 400 for invalid bible id", async () => {
     const response = await request(app)
-      .post("/api/v1/bibles/1/passages/verse-reference")
-      .send({ verseReference: "Acts 3:14-15" });
+      .get("/api/v1/bibles/1/passages/verse-reference")
+      .query({ verseReference: "Acts 3:14-15" });
 
     assert.equal(response.status, 400);
     assert.equal(response.body.error, "Bad Request");
@@ -91,8 +91,8 @@ describe("passageRouteHandler", () => {
 
   test("should return 400 for invalid verse reference", async () => {
     const response = await request(app)
-      .post("/api/v1/bibles/bba9f40183526463-01/passages/verse-reference")
-      .send({ verseReference: "FakeBookName 3:14-15" });
+      .get("/api/v1/bibles/bba9f40183526463-01/passages/verse-reference")
+      .query({ verseReference: "FakeBookName 3:14-15" });
 
     assert.equal(response.status, 400);
     assert.equal(response.body.error, "Bad Request");
@@ -102,10 +102,10 @@ describe("passageRouteHandler", () => {
     );
   });
 
-  test("should return 400 for invalid POST body", async () => {
+  test("should return 400 for invalid GET parameters", async () => {
     const response = await request(app)
-      .post("/api/v1/bibles/bba9f40183526463-01/passages/verse-reference")
-      .send({
+      .get("/api/v1/bibles/bba9f40183526463-01/passages/verse-reference")
+      .query({
         verseReference: "Acts 3:14-15",
         contentType: "unknownType",
         includeNotes: "invalid data",
@@ -114,11 +114,16 @@ describe("passageRouteHandler", () => {
 
     assert.equal(response.status, 400);
     assert.equal(response.body.error, "Bad Request");
-    assert.equal(
-      response.body.errorDescription,
-      '✖ Invalid option: expected one of "html"|"json"|"text"\n  → at contentType' +
-        "\n✖ Invalid input: expected boolean, received string\n  → at includeNotes" +
-        "\n✖ Invalid input: expected boolean, received string\n  → at includeTitles",
-    );
+
+    const expectedError = [
+      '✖ Invalid option: expected one of "html"|"json"|"text"',
+      "  → at contentType",
+      '✖ Invalid option: expected one of "true"|"1"|"yes"|"on"|"y"|"enabled"|"false"|"0"|"no"|"off"|"n"|"disabled"',
+      "  → at includeNotes",
+      '✖ Invalid option: expected one of "true"|"1"|"yes"|"on"|"y"|"enabled"|"false"|"0"|"no"|"off"|"n"|"disabled"',
+      "  → at includeTitles",
+    ].join("\n");
+
+    assert.equal(response.body.errorDescription, expectedError);
   });
 });

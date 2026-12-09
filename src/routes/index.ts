@@ -21,33 +21,40 @@ router.get("/health", healthCheckRouteHandler);
 
 router.use(authorizationMiddleware);
 
-router.post("/api/v1/bibles", bibleListRouteHandler);
-router.post("/api/v1/bibles/:bibleId/books", bookListRouteHandler);
-router.post(
-  "/api/v1/bibles/:bibleId/books/:bookId/chapters",
+const apiBasePath = "/api/v1";
+
+// endpoints that return lists of resources
+router.get(`${apiBasePath}/bibles`, bibleListRouteHandler);
+router.get(`${apiBasePath}/bibles/:bibleId/books`, bookListRouteHandler);
+router.get(
+  `${apiBasePath}/bibles/:bibleId/books/:bookId/chapters`,
   chapterListRouteHandler,
 );
-router.post(
-  "/api/v1/bibles/:bibleId/chapters/:chapterId/verses",
+router.get(
+  `${apiBasePath}/bibles/:bibleId/chapters/:chapterId/verses`,
   verseListRouteHandler,
 );
-router.post("/api/v1/bibles/:bibleId/search", searchRouteHandler);
-router.post(
-  "/api/v1/bibles/:bibleId/verses/verse-reference",
+
+// endpoints that return verses
+router.get(
+  `${apiBasePath}/bibles/:bibleId/verses/verse-reference`,
   singleVerseRouteHandler,
 );
-router.post(
-  "/api/v1/bibles/:bibleId/passages/verse-reference",
+router.get(
+  `${apiBasePath}/bibles/:bibleId/passages/verse-reference`,
   passageRouteHandler,
 );
-router.post(
-  "/api/v1/bibles/:bibleId/verse-of-the-day",
+router.get(`${apiBasePath}/bibles/:bibleId/search`, searchRouteHandler);
+
+// Custom endpoints
+router.get(
+  `${apiBasePath}/bibles/:bibleId/verse-of-the-day`,
   verseOfTheDayRouteHandler,
 );
-router.post(
-  "/api/v1/verse-of-the-day/verse-list",
+router.get(
+  `${apiBasePath}/verse-of-the-day/verse-list`,
   verseOfTheDayVerseListRouteHandler,
 );
-router.post("/api/v1/awana-books{/:awanaBookId}", awanaBookRouteHandler);
+router.get(`${apiBasePath}/awana-books{/:awanaBookId}`, awanaBookRouteHandler);
 
 export default router;

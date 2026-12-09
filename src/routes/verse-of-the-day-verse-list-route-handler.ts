@@ -11,7 +11,7 @@ export default function verseOfTheDayVerseListRouteHandler(
   });
 
   const { year } = schema.parse({
-    ...request.body,
+    ...request.query,
   });
 
   const verseList = getVerseList(year);
