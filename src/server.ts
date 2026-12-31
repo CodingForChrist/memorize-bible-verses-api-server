@@ -1,6 +1,6 @@
 import express from "express";
-import cors from "cors";
 
+import corsMiddleware from "./middleware/cors-middleware.ts";
 import errorMiddleware from "./middleware/error-middleware.ts";
 import logger from "./services/logger.ts";
 import routes from "./routes/index.ts";
@@ -11,7 +11,7 @@ const app = express();
 
 app.disable("x-powered-by");
 
-app.use(cors());
+app.use(corsMiddleware);
 app.use(routes);
 
 app.use(errorMiddleware);
