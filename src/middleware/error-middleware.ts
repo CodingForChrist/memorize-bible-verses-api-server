@@ -15,6 +15,8 @@ export default function errorMiddleware(
   response: Response,
   _next: NextFunction,
 ) {
+  response.set("Cache-Control", "no-store");
+
   if (error instanceof ZodError) {
     return response.status(400).json({
       error: "Bad Request",

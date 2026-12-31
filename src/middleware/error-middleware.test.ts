@@ -16,6 +16,7 @@ describe("errorMiddleware", () => {
 
     const response = await request(app).get("/bad");
     assert.equal(response.status, 400);
+    assert.equal(response.get("Cache-Control"), "no-store");
     assert.deepEqual(response.body, {
       error: "Bad Request",
       errorDescription: "Invalid book name",
@@ -31,6 +32,7 @@ describe("errorMiddleware", () => {
 
     const response = await request(app).get("/boom");
     assert.equal(response.status, 500);
+    assert.equal(response.get("Cache-Control"), "no-store");
     assert.deepEqual(response.body, {
       error: "Internal Server Error",
       errorDescription: "An unexpected error occurred.",

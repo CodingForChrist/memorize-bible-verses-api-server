@@ -18,11 +18,18 @@ const router = Router();
 
 // skip authorization middleware for health checks
 router.get("/live", (_request, response) => {
+  response.set("Cache-Control", "no-store");
   response.status(200).json({ status: "UP" });
 });
 router.get("/health", healthCheckRouteHandler);
 
 router.use(authorizationMiddleware);
+
+const thirtyDaysInSeconds = 30 * 24 * 60 * 60;
+router.use((_request, response, next) => {
+  response.set("Cache-Control", `private, max-age=${thirtyDaysInSeconds}`);
+  next();
+});
 
 const apiBasePath = "/api/v1";
 
