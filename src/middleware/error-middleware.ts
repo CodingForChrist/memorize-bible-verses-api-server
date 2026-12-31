@@ -6,11 +6,12 @@ import {
   AuthError,
   NotFoundError,
 } from "@americanbible/api-bible-sdk";
+import logger from "../services/logger.ts";
 import type { Request, Response, NextFunction } from "express";
 
-export default async function errorMiddleware(
+export default function errorMiddleware(
   error: Error,
-  _request: Request,
+  request: Request,
   response: Response,
   _next: NextFunction,
 ) {
@@ -50,8 +51,12 @@ export default async function errorMiddleware(
       errorDescription: error.message,
     });
   }
+  logger.error(
+    { err: error, method: request.method, path: request.path },
+    "Unhandled server error",
+  );
   return response.status(500).json({
     error: "Internal Server Error",
-    errorDescription: error.toString(),
+    errorDescription: "An unexpected error occurred.",
   });
 }
