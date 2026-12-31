@@ -1,5 +1,21 @@
 # Changelog
 
+## [2.1.0](https://github.com/CodingForChrist/memorize-bible-verses-api-server/compare/v2.0.0...v2.1.0) (2026-12-31)
+
+
+### Features
+
+* add cache-control headers for api responses ([#263](https://github.com/CodingForChrist/memorize-bible-verses-api-server/issues/263)) ([2ac56d7](https://github.com/CodingForChrist/memorize-bible-verses-api-server/commit/2ac56d71e85953315ff0f33c6a5d26251439430a))
+* add verse of the day list for 2027 ([#259](https://github.com/CodingForChrist/memorize-bible-verses-api-server/issues/259)) ([8558f02](https://github.com/CodingForChrist/memorize-bible-verses-api-server/commit/8558f02ca11f5f02cb9c5cb2a2c0f8bb5d6ea5eb))
+* restrict cors to configured allowed origins ([#265](https://github.com/CodingForChrist/memorize-bible-verses-api-server/issues/265)) ([8cecb0f](https://github.com/CodingForChrist/memorize-bible-verses-api-server/commit/8cecb0f0ec1df690360b349ed0222cc1b778f902))
+* tighten eslint rules and improve cache ([#264](https://github.com/CodingForChrist/memorize-bible-verses-api-server/issues/264)) ([8e15ddf](https://github.com/CodingForChrist/memorize-bible-verses-api-server/commit/8e15ddf540e478fa102a75d158e444c36ca32b7c))
+
+
+### Bug Fixes
+
+* coerce search pagination params and rename contentType to sort ([#266](https://github.com/CodingForChrist/memorize-bible-verses-api-server/issues/266)) ([18bf857](https://github.com/CodingForChrist/memorize-bible-verses-api-server/commit/18bf8574657ca4210aba05094c9606872896d756))
+* harden auth, error handling, startup, and api client ([#261](https://github.com/CodingForChrist/memorize-bible-verses-api-server/issues/261)) ([ac3e22c](https://github.com/CodingForChrist/memorize-bible-verses-api-server/commit/ac3e22c677d37034f64f90e5507dc04f1a4deb27))
+
 ## [2.0.0](https://github.com/CodingForChrist/memorize-bible-verses-api-server/compare/v1.22.0...v2.0.0) (2026-12-09)
 
 
