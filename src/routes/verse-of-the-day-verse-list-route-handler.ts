@@ -7,7 +7,7 @@ export default function verseOfTheDayVerseListRouteHandler(
   response: Response,
 ) {
   const schema = z.object({
-    year: z.enum(["2025", "2026"]).transform(Number),
+    year: z.enum(["2025", "2026", "2027"]).transform(Number),
   });
 
   const { year } = schema.parse({

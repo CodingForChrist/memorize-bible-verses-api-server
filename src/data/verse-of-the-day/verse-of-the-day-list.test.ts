@@ -8,6 +8,7 @@ import { VerseReferenceSchema } from "../../services/verse-reference-schema.ts";
 
 import verseOfTheDayList2025 from "./verse-of-the-day-list-2025.json" with { type: "json" };
 import verseOfTheDayList2026 from "./verse-of-the-day-list-2026.json" with { type: "json" };
+import verseOfTheDayList2027 from "./verse-of-the-day-list-2027.json" with { type: "json" };
 import bookList from "../book-list.json" with { type: "json" };
 
 dayjs.extend(isLeapYear);
@@ -22,6 +23,7 @@ function getBibleBookNames() {
 for (const { year, verseOfTheDayList } of [
   { year: "2025", verseOfTheDayList: verseOfTheDayList2025 },
   { year: "2026", verseOfTheDayList: verseOfTheDayList2026 },
+  { year: "2027", verseOfTheDayList: verseOfTheDayList2027 },
 ]) {
   describe(`verse-of-the-day list for year ${year}`, () => {
     const verses = verseOfTheDayList.map(({ verse }) => verse);

@@ -50,13 +50,15 @@ describe("getVerseReferenceOfTheDay()", () => {
     assert.throws(
       () => getVerseReferenceOfTheDay("2024-01-01T00:00:00+05:00"),
       {
-        message: "Invalid year. Supported years are 2025, 2026. Received: 2024",
+        message:
+          "Invalid year. Supported years are 2025, 2026, 2027. Received: 2024",
       },
     );
     assert.throws(
-      () => getVerseReferenceOfTheDay("2027-12-31T00:00:00+05:00"),
+      () => getVerseReferenceOfTheDay("2028-12-31T00:00:00+05:00"),
       {
-        message: "Invalid year. Supported years are 2025, 2026. Received: 2027",
+        message:
+          "Invalid year. Supported years are 2025, 2026, 2027. Received: 2028",
       },
     );
     assert.throws(() => getVerseReferenceOfTheDay("some bad value"), {
