@@ -1,7 +1,7 @@
 # syntax = docker/dockerfile:1
 
 # Adjust NODE_VERSION as desired
-ARG NODE_VERSION=24.16.0
+ARG NODE_VERSION=24.21.0
 FROM node:${NODE_VERSION}-slim AS base
 
 LABEL fly_launch_runtime="Node.js"
@@ -38,8 +38,10 @@ RUN npm prune --omit=dev
 FROM base
 
 # Copy built application
-COPY --from=build /app /app
+COPY --from=build --chown=node:node /app /app
 
-# Start the server by default, this can be overwritten at runtime
+USER node
+
+# Start the server directly so signals (e.g. SIGTERM) reach Node for graceful shutdown
 EXPOSE 3000
-CMD [ "npm", "run", "start-production" ]
+CMD [ "node", "src/server.ts" ]

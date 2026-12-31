@@ -16,7 +16,10 @@ import authorizationMiddleware from "../middleware/authorization-middleware.ts";
 
 const router = Router();
 
-// skip authorization middleware for health check
+// skip authorization middleware for health checks
+router.get("/live", (_request, response) => {
+  response.status(200).json({ status: "UP" });
+});
 router.get("/health", healthCheckRouteHandler);
 
 router.use(authorizationMiddleware);
