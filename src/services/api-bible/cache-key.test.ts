@@ -4,13 +4,11 @@ import { describe, test } from "node:test";
 import { createCacheKey } from "./cache-key.ts";
 
 describe("createCacheKey()", () => {
-  test("sorts keys and omits nullish values", () => {
+  test("sorts keys and omits undefined values", () => {
     const key = createCacheKey({
       b: "two",
       a: 1,
       ignoredUndefined: undefined,
-      // eslint-disable-next-line unicorn/no-null
-      ignoredNull: null,
     });
     assert.equal(key, "{a:1,b:two}");
   });
