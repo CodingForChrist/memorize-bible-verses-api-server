@@ -288,3 +288,159 @@ describe("getPassage()", () => {
     assert.deepEqual(cachedData, passageFixtureData);
   });
 });
+
+describe("ApiBibleClient constructor and in-memory mode", () => {
+  test("throws when BIBLE_API_KEY is missing", () => {
+    const originalApiKey = process.env.BIBLE_API_KEY;
+    delete process.env.BIBLE_API_KEY;
+    try {
+      assert.throws(() => new ApiBibleClient(), {
+        message: "Missing required environment variable: BIBLE_API_KEY",
+      });
+    } finally {
+      process.env.BIBLE_API_KEY = originalApiKey;
+    }
+  });
+
+  test("returns fixture data for listBibles when in-memory mode is enabled", async () => {
+    const originalMode = process.env.API_CLIENT_BEHAVIOR_IN_MEMORY_MODE;
+    process.env.API_CLIENT_BEHAVIOR_IN_MEMORY_MODE = "true";
+    const mockedFetch = mock.fn(async () => mockResponse(200, { data: [] }));
+    try {
+      const apiBibleClient = new ApiBibleClient({
+        bibleClientFetch: mockedFetch,
+      });
+      const result = await apiBibleClient.listBibles();
+      assert.equal(mockedFetch.mock.calls.length, 0);
+      assert.deepEqual(result, bibleListFixtureData);
+    } finally {
+      if (originalMode === undefined) {
+        delete process.env.API_CLIENT_BEHAVIOR_IN_MEMORY_MODE;
+      } else {
+        process.env.API_CLIENT_BEHAVIOR_IN_MEMORY_MODE = originalMode;
+      }
+    }
+  });
+});
+
+describe("listChapters()", () => {
+  const fixture = {
+    data: [{ id: "GEN.1", bibleId: bible.id, bookId: "GEN", number: "1" }],
+  };
+  const mockedFetch = mock.fn(async () => mockResponse(200, fixture));
+
+  beforeEach(() => {
+    mockedFetch.mock.resetCalls();
+  });
+
+  test("fetches and caches chapters", async () => {
+    const apiBibleClient = new ApiBibleClient({
+      bibleClientFetch: mockedFetch,
+    });
+    const first = await apiBibleClient.listChapters(bible.id, "GEN");
+    assert.equal(mockedFetch.mock.calls.length, 1);
+    assert.deepEqual(
+      apiBibleClient.cache.get(`listChapters_${bible.id}_GEN`),
+      fixture,
+    );
+
+    const second = await apiBibleClient.listChapters(bible.id, "GEN");
+    assert.equal(mockedFetch.mock.calls.length, 1);
+    assert.deepEqual(second, first);
+  });
+});
+
+describe("listVerses()", () => {
+  const fixture = {
+    data: [
+      {
+        id: "GEN.1.1",
+        bibleId: bible.id,
+        bookId: "GEN",
+        chapterId: "GEN.1",
+      },
+    ],
+  };
+  const mockedFetch = mock.fn(async () => mockResponse(200, fixture));
+
+  beforeEach(() => {
+    mockedFetch.mock.resetCalls();
+  });
+
+  test("fetches and caches verses", async () => {
+    const apiBibleClient = new ApiBibleClient({
+      bibleClientFetch: mockedFetch,
+    });
+    const first = await apiBibleClient.listVerses(bible.id, "GEN.1");
+    assert.equal(mockedFetch.mock.calls.length, 1);
+    assert.deepEqual(
+      apiBibleClient.cache.get(`listVerses_${bible.id}_GEN.1`),
+      fixture,
+    );
+
+    const second = await apiBibleClient.listVerses(bible.id, "GEN.1");
+    assert.equal(mockedFetch.mock.calls.length, 1);
+    assert.deepEqual(second, first);
+  });
+});
+
+describe("getVerse()", () => {
+  const fixture = {
+    data: {
+      id: "JHN.3.16",
+      bibleId: bible.id,
+      bookId: "JHN",
+      chapterId: "JHN.3",
+      reference: "John 3:16",
+    },
+  };
+  const mockedFetch = mock.fn(async () => mockResponse(200, fixture));
+
+  beforeEach(() => {
+    mockedFetch.mock.resetCalls();
+  });
+
+  test("fetches and caches a single verse", async () => {
+    const apiBibleClient = new ApiBibleClient({
+      bibleClientFetch: mockedFetch,
+    });
+    const first = await apiBibleClient.getVerse(bible.id, "JHN.3.16");
+    assert.equal(mockedFetch.mock.calls.length, 1);
+    assert.deepEqual(first, fixture);
+
+    const second = await apiBibleClient.getVerse(bible.id, "JHN.3.16");
+    assert.equal(mockedFetch.mock.calls.length, 1);
+    assert.deepEqual(second, first);
+  });
+});
+
+describe("searchForVerses()", () => {
+  const fixture = { data: { query: "love", verses: [] } };
+  const mockedFetch = mock.fn(async () => mockResponse(200, fixture));
+
+  beforeEach(() => {
+    mockedFetch.mock.resetCalls();
+  });
+
+  test("fetches and caches search results using separated cache key", async () => {
+    const apiBibleClient = new ApiBibleClient({
+      bibleClientFetch: mockedFetch,
+    });
+    const first = await apiBibleClient.searchForVerses(bible.id, {
+      query: "love",
+    });
+    assert.equal(mockedFetch.mock.calls.length, 1);
+    assert.deepEqual(
+      apiBibleClient.cache.get(
+        `searchForVerses_${bible.id}_{limit:3,query:love,sort:canonical}`,
+      ),
+      fixture,
+    );
+
+    const second = await apiBibleClient.searchForVerses(bible.id, {
+      query: "love",
+    });
+    assert.equal(mockedFetch.mock.calls.length, 1);
+    assert.deepEqual(second, first);
+  });
+});

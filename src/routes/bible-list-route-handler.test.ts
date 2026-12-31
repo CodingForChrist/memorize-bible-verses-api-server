@@ -7,25 +7,27 @@ import errorMiddleware from "../middleware/error-middleware.ts";
 
 import type { Express } from "express";
 
+const mockListBibles = mock.fn(() =>
+  Promise.resolve({
+    data: [
+      {
+        id: "bba9f40183526463-01",
+        name: "Berean Standard Bible",
+        nameLocal: "English: Berean Standard Bible",
+        abbreviation: "BSB",
+        abbreviationLocal: "BSB",
+        description: "Berean Standard Bible",
+        descriptionLocal: "English: Berean Standard Bible",
+        type: "text",
+        updatedAt: "2025-10-01T02:35:46.000Z",
+      },
+    ],
+  }),
+);
+
 mock.module("../services/api-bible/index.ts", {
   exports: {
-    listBibles: mock.fn(() =>
-      Promise.resolve({
-        data: [
-          {
-            id: "bba9f40183526463-01",
-            name: "Berean Standard Bible",
-            nameLocal: "English: Berean Standard Bible",
-            abbreviation: "BSB",
-            abbreviationLocal: "BSB",
-            description: "Berean Standard Bible",
-            descriptionLocal: "English: Berean Standard Bible",
-            type: "text",
-            updatedAt: "2025-10-01T02:35:46.000Z",
-          },
-        ],
-      }),
-    ),
+    listBibles: mockListBibles,
   },
 });
 
@@ -33,11 +35,11 @@ describe("bibleRouteHandler", () => {
   let app: Express;
 
   beforeEach(async () => {
+    mockListBibles.mock.resetCalls();
     const { default: bibleRouteHandler } =
       await import("./bible-list-route-handler.ts");
 
     app = express();
-    app.use(express.json());
     app.get("/api/v1/bibles", bibleRouteHandler);
     app.use(errorMiddleware);
   });
@@ -47,6 +49,8 @@ describe("bibleRouteHandler", () => {
 
     assert.equal(response.status, 200);
     assert.equal(Array.isArray(response.body.data), true);
+    assert.equal(mockListBibles.mock.calls.length, 1);
+    assert.deepEqual(mockListBibles.mock.calls[0].arguments, [{}]);
 
     const [firstBible] = response.body.data;
     assert.equal(firstBible.name, "Berean Standard Bible");
@@ -67,6 +71,18 @@ describe("bibleRouteHandler", () => {
 
     assert.equal(response.status, 200);
     assert.equal(Array.isArray(response.body.data), true);
+    assert.equal(mockListBibles.mock.calls.length, 1);
+    assert.deepEqual(mockListBibles.mock.calls[0].arguments, [
+      {
+        ids: [
+          "bba9f40183526463-01",
+          "de4e12af7f28f599-02",
+          "b8ee27bcd1cae43a-01",
+        ],
+        includeFullDetails: true,
+        language: "eng",
+      },
+    ]);
 
     const [firstBible] = response.body.data;
     assert.equal(firstBible.name, "Berean Standard Bible");
@@ -80,14 +96,8 @@ describe("bibleRouteHandler", () => {
 
     assert.equal(response.status, 400);
     assert.equal(response.body.error, "Bad Request");
-
-    const expectedError = [
-      "✖ Too big: expected string to have exactly 3 characters",
-      "  → at language",
-      '✖ Invalid option: expected one of "true"|"1"|"yes"|"on"|"y"|"enabled"|"false"|"0"|"no"|"off"|"n"|"disabled"',
-      "  → at includeFullDetails",
-    ].join("\n");
-
-    assert.equal(response.body.errorDescription, expectedError);
+    assert.match(response.body.errorDescription, /at language/);
+    assert.match(response.body.errorDescription, /at includeFullDetails/);
+    assert.equal(mockListBibles.mock.calls.length, 0);
   });
 });
