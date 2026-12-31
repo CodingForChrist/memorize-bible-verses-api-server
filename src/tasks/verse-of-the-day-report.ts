@@ -28,7 +28,7 @@ function groupVersesByMonth() {
   return Object.groupBy(verseOfTheDayList2026, ({ date }) => {
     const dayjsDate = dayjs(date);
     return dayjsDate.format("MMMM");
-  }) as Record<string, Verse[]>;
+  });
 }
 
 function getVerseCountByTestament(verses: Verse[]) {
@@ -120,6 +120,9 @@ function getVerseCountByBook(verses: Verse[]) {
 function printReport() {
   const report = [];
   for (const [monthName, verses] of Object.entries(groupVersesByMonth())) {
+    if (!verses) {
+      continue;
+    }
     report.push({
       monthName,
       ...getVerseCountByTestament(verses),

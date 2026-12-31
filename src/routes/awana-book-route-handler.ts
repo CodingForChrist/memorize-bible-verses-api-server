@@ -2,7 +2,7 @@ import { z } from "zod/v4";
 import { getAllBooks, getBookById } from "../services/awana-books.ts";
 import type { Request, Response } from "express";
 
-export default async function awanaBookRouteHandler(
+export default function awanaBookRouteHandler(
   request: Request,
   response: Response,
 ) {
