@@ -12,7 +12,6 @@ const app = express();
 app.disable("x-powered-by");
 
 app.use(cors());
-app.use(express.json());
 app.use(routes);
 
 app.use(errorMiddleware);
@@ -24,12 +23,28 @@ app.use((_request: Request, response: Response, _next: NextFunction) => {
 });
 
 const hostname = process.env.HOSTNAME ?? "localhost";
-const port = process.env.PORT ?? 4000;
+const port = Number(process.env.PORT ?? 4000);
 
-app.listen({ port, hostname }, (error) => {
-  logger.info(`API server listening at http://localhost:${port}`);
-
+const server = app.listen(port, hostname, (error) => {
   if (error) {
     logger.error(error, "API server failed to start");
+    process.exitCode = 1;
+    return;
   }
+
+  logger.info(`API server listening at http://${hostname}:${port}`);
 });
+
+function shutdown(signal: NodeJS.Signals) {
+  logger.info({ signal }, "Shutting down API server");
+  server.close((error) => {
+    if (!error) {
+      return;
+    }
+    logger.error(error, "Error while shutting down API server");
+    process.exitCode = 1;
+  });
+}
+
+process.once("SIGTERM", shutdown);
+process.once("SIGINT", shutdown);

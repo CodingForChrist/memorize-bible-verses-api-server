@@ -29,8 +29,13 @@ export class ApiBibleClient {
     this.isInMemoryMode =
       process.env.API_CLIENT_BEHAVIOR_IN_MEMORY_MODE === "true";
 
+    const apiKey = process.env.BIBLE_API_KEY?.trim();
+    if (!apiKey) {
+      throw new Error("Missing required environment variable: BIBLE_API_KEY");
+    }
+
     this.bibleClient = createBibleClient({
-      apiKey: process.env.BIBLE_API_KEY as string,
+      apiKey,
       fetch: bibleClientFetch ?? fetch,
     });
     this.cache =
@@ -199,7 +204,7 @@ export class ApiBibleClient {
       ...searchParameters,
     } as const;
 
-    const cacheKey = `searchForVerses${bibleId}_${createCacheKey(parameters)}`;
+    const cacheKey = `searchForVerses_${bibleId}_${createCacheKey(parameters)}`;
     const cacheValue = this.#getFromCache({
       cacheKey,
       logLabel: "searchForVerses",

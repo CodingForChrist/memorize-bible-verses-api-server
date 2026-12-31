@@ -8,7 +8,7 @@ export function transformVerseReferenceToVerseId(verseReference: string) {
   const result = VerseReferenceSchema.safeParse(verseReference);
   if (!result.success) {
     const firstErrorMessage = result.error.issues[0]?.message;
-    throw new Error(firstErrorMessage);
+    throw new Error(firstErrorMessage ?? "Invalid verse reference");
   }
 
   const { fullBookName, chapter, verseNumberStart } = result.data;
@@ -23,7 +23,7 @@ export function transformVerseReferenceToPassageId(verseReference: string) {
   const result = VerseReferenceSchema.safeParse(verseReference);
   if (!result.success) {
     const firstErrorMessage = result.error.issues[0]?.message;
-    throw new Error(firstErrorMessage);
+    throw new Error(firstErrorMessage ?? "Invalid verse reference");
   }
 
   const {

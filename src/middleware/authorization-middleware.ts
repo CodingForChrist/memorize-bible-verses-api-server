@@ -1,13 +1,13 @@
 import type { Request, Response, NextFunction } from "express";
 
-export default async function errorMiddleware(
+export default function authorizationMiddleware(
   request: Request,
   response: Response,
   next: NextFunction,
 ) {
-  const appUserId = request.get("application-user-id") ?? "";
+  const appUserId = request.get("application-user-id")?.trim() ?? "";
 
-  if (getAllowedAppUserIds().includes(appUserId)) {
+  if (appUserId && getAllowedAppUserIds().includes(appUserId)) {
     return next();
   }
 
@@ -20,5 +20,8 @@ export default async function errorMiddleware(
 
 function getAllowedAppUserIds() {
   const appUserIdsString = process.env.APPLICATION_USER_IDS ?? "";
-  return appUserIdsString.split(",");
+  return appUserIdsString
+    .split(",")
+    .map((id) => id.trim())
+    .filter(Boolean);
 }
