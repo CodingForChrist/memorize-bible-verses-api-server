@@ -2,8 +2,11 @@ import { spawn, type ChildProcess } from "node:child_process";
 
 const serverContext: { process?: ChildProcess } = {};
 
+const STARTUP_TIMEOUT_MS = 10_000;
+
 function startTestServer() {
   return new Promise<ChildProcess>((resolve, reject) => {
+    let isSettled = false;
     const serverProcess = spawn("node", ["src/server.ts"], {
       env: {
         ...process.env,
@@ -12,18 +15,45 @@ function startTestServer() {
       },
     });
 
+    const timeoutId = setTimeout(() => {
+      if (isSettled) {
+        return;
+      }
+      isSettled = true;
+      serverProcess.kill();
+      reject(
+        new Error(`Test server did not start within ${STARTUP_TIMEOUT_MS}ms`),
+      );
+    }, STARTUP_TIMEOUT_MS);
+
+    function finish(callback: () => void) {
+      if (isSettled) {
+        return;
+      }
+      isSettled = true;
+      clearTimeout(timeoutId);
+      callback();
+    }
+
     serverProcess.stdout?.on("data", (data: Buffer) => {
       if (data.toString().includes("API server listening")) {
-        resolve(serverProcess);
+        finish(() => resolve(serverProcess));
       }
-      // console.log(`[Server Output]: ${data.toString()}`);
     });
 
     serverProcess.stderr?.on("data", (data: Buffer) => {
       console.error(`[Server Error]: ${data.toString()}`);
     });
 
-    serverProcess.on("error", reject);
+    serverProcess.on("exit", (code) => {
+      finish(() =>
+        reject(new Error(`Test server exited early with code ${String(code)}`)),
+      );
+    });
+
+    serverProcess.on("error", (error) => {
+      finish(() => reject(error));
+    });
   });
 }
 

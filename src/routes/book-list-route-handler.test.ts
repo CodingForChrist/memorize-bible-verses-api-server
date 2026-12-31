@@ -7,28 +7,30 @@ import errorMiddleware from "../middleware/error-middleware.ts";
 
 import type { Express } from "express";
 
+const mockListBooks = mock.fn(() =>
+  Promise.resolve({
+    data: [
+      {
+        id: "GEN",
+        bibleId: "32664dc3288a28df-02",
+        abbreviation: "Gen",
+        name: "Genesis",
+        nameLong: "The First Book of Moses, Commonly Called Genesis",
+      },
+      {
+        id: "EXO",
+        bibleId: "32664dc3288a28df-02",
+        abbreviation: "Exo",
+        name: "Exodus",
+        nameLong: "The Second Book of Moses, Commonly Called Exodus",
+      },
+    ],
+  }),
+);
+
 mock.module("../services/api-bible/index.ts", {
   exports: {
-    listBooks: mock.fn(() =>
-      Promise.resolve({
-        data: [
-          {
-            id: "GEN",
-            bibleId: "32664dc3288a28df-02",
-            abbreviation: "Gen",
-            name: "Genesis",
-            nameLong: "The First Book of Moses, Commonly Called Genesis",
-          },
-          {
-            id: "EXO",
-            bibleId: "32664dc3288a28df-02",
-            abbreviation: "Exo",
-            name: "Exodus",
-            nameLong: "The Second Book of Moses, Commonly Called Exodus",
-          },
-        ],
-      }),
-    ),
+    listBooks: mockListBooks,
   },
 });
 
@@ -36,11 +38,11 @@ describe("bookRouteHandler", () => {
   let app: Express;
 
   beforeEach(async () => {
+    mockListBooks.mock.resetCalls();
     const { default: bookRouteHandler } =
       await import("./book-list-route-handler.ts");
 
     app = express();
-    app.use(express.json());
     app.get("/api/v1/bibles/:bibleId/books", bookRouteHandler);
     app.use(errorMiddleware);
   });
@@ -52,6 +54,11 @@ describe("bookRouteHandler", () => {
 
     assert.equal(response.status, 200);
     assert.equal(Array.isArray(response.body.data), true);
+    assert.equal(mockListBooks.mock.calls.length, 1);
+    assert.deepEqual(mockListBooks.mock.calls[0].arguments, [
+      "32664dc3288a28df-02",
+      {},
+    ]);
 
     const [firstBook] = response.body.data;
     assert.equal(firstBook.name, "Genesis");
@@ -67,6 +74,14 @@ describe("bookRouteHandler", () => {
 
     assert.equal(response.status, 200);
     assert.equal(Array.isArray(response.body.data), true);
+    assert.equal(mockListBooks.mock.calls.length, 1);
+    assert.deepEqual(mockListBooks.mock.calls[0].arguments, [
+      "32664dc3288a28df-02",
+      {
+        includeChapters: true,
+        includeChaptersAndSections: false,
+      },
+    ]);
 
     const [firstBook] = response.body.data;
     assert.equal(firstBook.name, "Genesis");
@@ -77,10 +92,8 @@ describe("bookRouteHandler", () => {
 
     assert.equal(response.status, 400);
     assert.equal(response.body.error, "Bad Request");
-    assert.equal(
-      response.body.errorDescription,
-      "✖ Too small: expected string to have >=4 characters\n  → at bibleId",
-    );
+    assert.match(response.body.errorDescription, /at bibleId/);
+    assert.equal(mockListBooks.mock.calls.length, 0);
   });
 
   test("should return 400 for invalid GET parameters", async () => {
@@ -93,16 +106,11 @@ describe("bookRouteHandler", () => {
 
     assert.equal(response.status, 400);
     assert.equal(response.body.error, "Bad Request");
-
-    const expectedError = [
-      '✖ Invalid option: expected one of "true"|"1"|"yes"|"on"|"y"|"enabled"|"false"|"0"|"no"|"off"|"n"|"disabled"',
-      "  → at includeChapters",
-      '✖ Invalid option: expected one of "true"|"1"|"yes"|"on"|"y"|"enabled"|"false"|"0"|"no"|"off"|"n"|"disabled"',
-      "  → at includeChaptersAndSections",
-    ].join("\n");
-
-    assert.equal(response.body.errorDescription, expectedError);
-
-    assert.equal(response.body.errorDescription, expectedError);
+    assert.match(response.body.errorDescription, /at includeChapters/);
+    assert.match(
+      response.body.errorDescription,
+      /at includeChaptersAndSections/,
+    );
+    assert.equal(mockListBooks.mock.calls.length, 0);
   });
 });

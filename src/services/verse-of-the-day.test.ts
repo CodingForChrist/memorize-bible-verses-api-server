@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, test, mock } from "node:test";
 
-import { getVerseReferenceOfTheDay } from "./verse-of-the-day.ts";
+import { getVerseList, getVerseReferenceOfTheDay } from "./verse-of-the-day.ts";
 
 const verseOfTheDayList = [
   {
@@ -63,6 +63,21 @@ describe("getVerseReferenceOfTheDay()", () => {
     );
     assert.throws(() => getVerseReferenceOfTheDay("some bad value"), {
       message: "Invalid date. Received: some bad value",
+    });
+  });
+});
+
+describe("getVerseList()", () => {
+  test("returns the verse list for a supported year", () => {
+    const list = getVerseList(2025);
+    assert.equal(list.length, 365);
+    assert.equal(list[0].date, "2025-01-01");
+  });
+
+  test("throws for an unsupported year", () => {
+    assert.throws(() => getVerseList(2024), {
+      message:
+        "Invalid year. Supported years are 2025, 2026, 2027. Received: 2024",
     });
   });
 });
