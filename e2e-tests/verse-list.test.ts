@@ -35,6 +35,20 @@ describe("Verse List Endpoint", () => {
     assert.deepEqual(Object.keys(body[0]), ["verse", "date", "formattedDate"]);
   });
 
+  test("should successfully return verses for 2027", async () => {
+    const response = await fetchVerseList({
+      year: "2027",
+    });
+
+    const body = await response.json();
+
+    assert.equal(response.status, 200);
+    assert.ok(Array.isArray(body));
+    assert.ok(body.length >= 365);
+
+    assert.deepEqual(Object.keys(body[0]), ["verse", "date", "formattedDate"]);
+  });
+
   test("should error for an invalid year", async () => {
     const response = await fetchVerseList({
       // old unsupported year
@@ -50,7 +64,7 @@ describe("Verse List Endpoint", () => {
     assert.equal(error, "Bad Request");
     assert.match(
       errorDescription,
-      /✖ Invalid option: expected one of "2025"|"2026"\n {2}→ at year/,
+      /✖ Invalid option: expected one of "2025"|"2026"|"2027"\n {2}→ at year/,
     );
   });
 });

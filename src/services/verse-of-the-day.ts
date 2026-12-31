@@ -5,12 +5,19 @@ import utc from "dayjs/plugin/utc.js";
 
 import verseOfTheDayList2025 from "../data/verse-of-the-day/verse-of-the-day-list-2025.json" with { type: "json" };
 import verseOfTheDayList2026 from "../data/verse-of-the-day/verse-of-the-day-list-2026.json" with { type: "json" };
+import verseOfTheDayList2027 from "../data/verse-of-the-day/verse-of-the-day-list-2027.json" with { type: "json" };
 
 dayjs.extend(dayOfYear);
 dayjs.extend(localizedFormat);
 dayjs.extend(utc);
 
-const supportedYears = [2025, 2026];
+const verseOfTheDayListsByYear = new Map([
+  [2025, verseOfTheDayList2025],
+  [2026, verseOfTheDayList2026],
+  [2027, verseOfTheDayList2027],
+]);
+
+const supportedYears = verseOfTheDayListsByYear.keys().toArray();
 
 export function getVerseReferenceOfTheDay(
   dateISOStringWithTimezoneOffset: string,
@@ -27,15 +34,13 @@ export function getVerseReferenceOfTheDay(
   }
 
   const year = dayjsDate.year();
+  const verseOfTheDayList = verseOfTheDayListsByYear.get(year);
 
-  if (!supportedYears.includes(year)) {
+  if (!verseOfTheDayList) {
     throw new Error(
       `Invalid year. Supported years are ${supportedYears.join(", ")}. Received: ${year}`,
     );
   }
-
-  const verseOfTheDayList =
-    year === 2025 ? verseOfTheDayList2025 : verseOfTheDayList2026;
 
   const dayOfTheYear = dayjsDate.dayOfYear();
   const dayOfTheYearIndex = dayOfTheYear - 1;
@@ -50,14 +55,13 @@ export function getVerseReferenceOfTheDay(
 }
 
 export function getVerseList(year: number) {
-  if (!supportedYears.includes(year)) {
+  const verseOfTheDayList = verseOfTheDayListsByYear.get(year);
+
+  if (!verseOfTheDayList) {
     throw new Error(
       `Invalid year. Supported years are ${supportedYears.join(", ")}. Received: ${year}`,
     );
   }
-
-  const verseOfTheDayList =
-    year === 2025 ? verseOfTheDayList2025 : verseOfTheDayList2026;
 
   return verseOfTheDayList;
 }
