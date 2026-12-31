@@ -1,8 +1,6 @@
 import { spawn, type ChildProcess } from "node:child_process";
 
-const serverContext = {
-  process: undefined as ChildProcess | undefined,
-};
+const serverContext: { process?: ChildProcess } = {};
 
 function startTestServer() {
   return new Promise<ChildProcess>((resolve, reject) => {

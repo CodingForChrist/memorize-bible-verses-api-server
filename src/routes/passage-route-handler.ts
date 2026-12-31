@@ -18,7 +18,7 @@ export default async function passageRouteHandler(
           try {
             transformVerseReferenceToPassageId(value);
           } catch (error) {
-            context.addIssue(String(error as Error));
+            context.addIssue(String(error));
           }
         }),
       contentType: z.enum(["html", "json", "text"]).optional(),

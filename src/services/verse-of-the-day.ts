@@ -17,7 +17,7 @@ const verseOfTheDayListsByYear = new Map([
   [2027, verseOfTheDayList2027],
 ]);
 
-const supportedYears = verseOfTheDayListsByYear.keys().toArray();
+export const supportedYears = verseOfTheDayListsByYear.keys().toArray();
 
 export function getVerseReferenceOfTheDay(
   dateISOStringWithTimezoneOffset: string,

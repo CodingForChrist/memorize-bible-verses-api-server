@@ -15,7 +15,9 @@ export default async function bibleListRouteHandler(
       .union([z.string(), z.string().array()])
       .optional()
       .transform((value) => {
-        if (value === undefined) return;
+        if (value === undefined) {
+          return;
+        }
         return Array.isArray(value) ? value : [value];
       }),
   });

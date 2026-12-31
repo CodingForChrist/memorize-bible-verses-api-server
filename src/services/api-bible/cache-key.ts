@@ -6,7 +6,11 @@ export function createCacheKey(
     .toSorted((a, b) => a.localeCompare(b));
 
   const serialized = sortedKeys.map((key) => {
-    return `${key}:${String(data[key])}`;
+    const value = data[key];
+    const formattedValue = Array.isArray(value)
+      ? JSON.stringify(value)
+      : String(value);
+    return `${key}:${formattedValue}`;
   });
 
   return `{${serialized.join(",")}}`;
