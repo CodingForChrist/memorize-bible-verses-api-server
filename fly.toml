@@ -9,6 +9,7 @@ primary_region = 'ord'
 [build]
 
 [env]
+  ALLOWED_ORIGINS = 'https://www.codingforchrist.org,http://localhost:5173'
   HOSTNAME = '0.0.0.0'
   PINO_LOG_LEVEL = 'info'
   PORT = '3000'
