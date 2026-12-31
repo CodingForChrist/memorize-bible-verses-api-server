@@ -11,6 +11,7 @@ export default function authorizationMiddleware(
     return next();
   }
 
+  response.set("Cache-Control", "no-store");
   response.status(401).json({
     error: "Unauthorized",
     errorDescription:

@@ -25,12 +25,6 @@ router.get("/health", healthCheckRouteHandler);
 
 router.use(authorizationMiddleware);
 
-const thirtyDaysInSeconds = 30 * 24 * 60 * 60;
-router.use((_request, response, next) => {
-  response.set("Cache-Control", `private, max-age=${thirtyDaysInSeconds}`);
-  next();
-});
-
 const apiBasePath = "/api/v1";
 
 // endpoints that return lists of resources

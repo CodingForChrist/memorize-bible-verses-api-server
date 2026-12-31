@@ -29,6 +29,7 @@ describe("authorizationMiddleware", () => {
     delete process.env.APPLICATION_USER_IDS;
     const response = await request(createTestApp()).get("/protected");
     assert.equal(response.status, 401);
+    assert.equal(response.get("Cache-Control"), "no-store");
   });
 
   test("rejects empty header when APPLICATION_USER_IDS is empty or whitespace", async () => {

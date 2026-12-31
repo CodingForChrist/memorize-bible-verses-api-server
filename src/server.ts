@@ -1,6 +1,7 @@
 import express from "express";
 
 import corsMiddleware from "./middleware/cors-middleware.ts";
+import cacheControlMiddleware from "./middleware/cache-control-middleware.ts";
 import errorMiddleware from "./middleware/error-middleware.ts";
 import logger from "./services/logger.ts";
 import routes from "./routes/index.ts";
@@ -12,11 +13,13 @@ const app = express();
 app.disable("x-powered-by");
 
 app.use(corsMiddleware);
+app.use(cacheControlMiddleware);
 app.use(routes);
 
 app.use(errorMiddleware);
 
 app.use((_request: Request, response: Response, _next: NextFunction) => {
+  response.set("Cache-Control", "no-store");
   response.status(404).json({
     error: "404 Not Found",
   });
