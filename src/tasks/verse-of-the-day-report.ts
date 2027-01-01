@@ -2,7 +2,7 @@ import { VerseReferenceSchema } from "../services/verse-reference-schema.ts";
 import bookList from "../data/book-list.json" with { type: "json" };
 
 import bookCategories from "../data/book-categories.json" with { type: "json" };
-import verseOfTheDayList2026 from "../data/verse-of-the-day/verse-of-the-day-list-2026.json" with { type: "json" };
+import verseOfTheDayList2027 from "../data/verse-of-the-day/verse-of-the-day-list-2027.json" with { type: "json" };
 
 import dayjs from "dayjs";
 
@@ -25,7 +25,7 @@ const newTestamentBookNames = new Set(
 );
 
 function groupVersesByMonth() {
-  return Object.groupBy(verseOfTheDayList2026, ({ date }) => {
+  return Object.groupBy(verseOfTheDayList2027, ({ date }) => {
     const dayjsDate = dayjs(date);
     return dayjsDate.format("MMMM");
   });
