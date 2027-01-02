@@ -6,8 +6,6 @@ import dayOfYear from "dayjs/plugin/dayOfYear.js";
 
 import { VerseReferenceSchema } from "../../services/verse-reference-schema.ts";
 
-import verseOfTheDayList2025 from "./verse-of-the-day-list-2025.json" with { type: "json" };
-import verseOfTheDayList2026 from "./verse-of-the-day-list-2026.json" with { type: "json" };
 import verseOfTheDayList2027 from "./verse-of-the-day-list-2027.json" with { type: "json" };
 import bookList from "../book-list.json" with { type: "json" };
 
@@ -20,93 +18,88 @@ function getBibleBookNames() {
   });
 }
 
-for (const { year, verseOfTheDayList } of [
-  { year: "2025", verseOfTheDayList: verseOfTheDayList2025 },
-  { year: "2026", verseOfTheDayList: verseOfTheDayList2026 },
-  { year: "2027", verseOfTheDayList: verseOfTheDayList2027 },
-]) {
-  describe(`verse-of-the-day list for year ${year}`, () => {
-    const verses = verseOfTheDayList.map(({ verse }) => verse);
+const year = "2027";
 
-    test("should not contain duplicate verses", () => {
-      const duplicates = verses.filter((verse, index) => {
-        return verses.indexOf(verse) !== index;
+describe(`verse-of-the-day list for year ${year}`, () => {
+  const verses = verseOfTheDayList2027.map(({ verse }) => verse);
+
+  test("should not contain duplicate verses", () => {
+    const duplicates = verses.filter((verse, index) => {
+      return verses.indexOf(verse) !== index;
+    });
+
+    assert.equal(
+      duplicates.length,
+      0,
+      `found duplicates: ${duplicates.toString()}`,
+    );
+  });
+
+  test("should have one verse for each day of the year", () => {
+    const expectedDaysInYear = dayjs(`${year}-01-01`).isLeapYear() ? 366 : 365;
+    assert.equal(verses.length, expectedDaysInYear);
+  });
+
+  test("should have at least one verse from each book", () => {
+    const missingBooks: string[] = [];
+    for (const bookName of getBibleBookNames()) {
+      const hasBook = verseOfTheDayList2027.some(({ verse }) => {
+        return verse.startsWith(bookName);
       });
 
-      assert.equal(
-        duplicates.length,
-        0,
-        `found duplicates: ${duplicates.toString()}`,
-      );
-    });
+      if (!hasBook) {
+        missingBooks.push(bookName);
+      }
+    }
 
-    test("should have one verse for each day of the year", () => {
-      const expectedDaysInYear = dayjs(`${year}-01-01`).isLeapYear()
-        ? 366
-        : 365;
-      assert.equal(verses.length, expectedDaysInYear);
-    });
+    assert.equal(
+      missingBooks.length,
+      0,
+      `no verses found for the following books: ${missingBooks.toString()}`,
+    );
+  });
 
-    test("should have at least one verse from each book", () => {
-      const missingBooks: string[] = [];
-      for (const bookName of getBibleBookNames()) {
-        const hasBook = verseOfTheDayList.some(({ verse }) => {
-          return verse.startsWith(bookName);
+  test("date should match array index for day of year", () => {
+    for (const [
+      index,
+      { date, formattedDate },
+    ] of verseOfTheDayList2027.entries()) {
+      const dayjsDate = dayjs(date);
+      assert.equal(dayjsDate.dayOfYear() - 1, index);
+      assert.equal(dayjsDate.format("dddd, MMMM D, YYYY"), formattedDate);
+    }
+  });
+
+  for (const verse of verses) {
+    describe(`validate verse ${verse}`, () => {
+      test("should spell bible book name correctly", () => {
+        const hasBook = getBibleBookNames().some((name) => {
+          return verse.startsWith(name);
         });
 
         if (!hasBook) {
-          missingBooks.push(bookName);
+          throw new Error(`Unknown book name for verse "${verse}"`);
         }
-      }
-
-      assert.equal(
-        missingBooks.length,
-        0,
-        `no verses found for the following books: ${missingBooks.toString()}`,
-      );
-    });
-
-    test("date should match array index for day of year", () => {
-      for (const [
-        index,
-        { date, formattedDate },
-      ] of verseOfTheDayList.entries()) {
-        const dayjsDate = dayjs(date);
-        assert.equal(dayjsDate.dayOfYear() - 1, index);
-        assert.equal(dayjsDate.format("dddd, MMMM D, YYYY"), formattedDate);
-      }
-    });
-    for (const verse of verses) {
-      describe(`validate verse ${verse}`, () => {
-        test("should spell bible book name correctly", () => {
-          const hasBook = getBibleBookNames().some((name) => {
-            return verse.startsWith(name);
-          });
-
-          if (!hasBook) {
-            throw new Error(`Unknown book name for verse "${verse}"`);
-          }
-        });
-
-        test("should be in expected verse reference format", () => {
-          try {
-            VerseReferenceSchema.parse(verse);
-          } catch (error) {
-            throw new Error(`Invalid verse format for "${verse}"`, {
-              cause: error,
-            });
-          }
-        });
-
-        test("should not be longer than 4 verses", () => {
-          const { verseCount } = VerseReferenceSchema.parse(verse);
-          if (verseCount > 4) {
-            throw new Error(
-              `verse reference range contains too many verses ${verse}`,
-            );
-          }
-        });
       });
-    }
-  });
-}
+
+      test("should be in expected verse reference format", () => {
+        try {
+          VerseReferenceSchema.parse(verse);
+        } catch (error) {
+          throw new Error(`Invalid verse format for "${verse}"`, {
+            cause: error,
+          });
+        }
+      });
+
+      test("should not be longer than 4 verses", () => {
+        const { verseCount } = VerseReferenceSchema.parse(verse);
+        if (verseCount > 4) {
+          throw new Error(
+            `verse reference range contains too many verses ${verse}`,
+          );
+        }
+      });
+    });
+  }
+});
