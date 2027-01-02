@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.3.0](https://github.com/CodingForChrist/memorize-bible-verses-api-server/compare/v2.2.0...v2.3.0) (2027-01-02)
+
+
+### Features
+
+* swap in more Awana verses and test for overlaps ([#275](https://github.com/CodingForChrist/memorize-bible-verses-api-server/issues/275)) ([8a07f92](https://github.com/CodingForChrist/memorize-bible-verses-api-server/commit/8a07f92dff7fe92d3ea934d0e5bf7f41a157f76e))
+
 ## [2.2.0](https://github.com/CodingForChrist/memorize-bible-verses-api-server/compare/v2.1.0...v2.2.0) (2027-01-02)
 
 
