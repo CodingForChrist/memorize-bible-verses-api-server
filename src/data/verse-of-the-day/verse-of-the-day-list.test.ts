@@ -92,9 +92,9 @@ describe(`verse-of-the-day list for year ${year}`, () => {
         }
       });
 
-      test("should not be longer than 4 verses", () => {
+      test("should not be longer than 3 verses", () => {
         const { verseCount } = VerseReferenceSchema.parse(verse);
-        if (verseCount > 4) {
+        if (verseCount > 3) {
           throw new Error(
             `verse reference range contains too many verses ${verse}`,
           );
