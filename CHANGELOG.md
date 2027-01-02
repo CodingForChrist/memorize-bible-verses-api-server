@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.2.0](https://github.com/CodingForChrist/memorize-bible-verses-api-server/compare/v2.1.0...v2.2.0) (2027-01-02)
+
+
+### Features
+
+* balance 2027 verse of the day list and add John 1 plan ([#274](https://github.com/CodingForChrist/memorize-bible-verses-api-server/issues/274)) ([dbe7a3e](https://github.com/CodingForChrist/memorize-bible-verses-api-server/commit/dbe7a3ef4712e996979b7b758b311e9a950defef))
+* limit 2027 verse of the day entries to 3 verses ([#273](https://github.com/CodingForChrist/memorize-bible-verses-api-server/issues/273)) ([fec2045](https://github.com/CodingForChrist/memorize-bible-verses-api-server/commit/fec2045b7423399900387a9e0f525364a8911686))
+* limit verse of the day plans to 2 verses per day ([#271](https://github.com/CodingForChrist/memorize-bible-verses-api-server/issues/271)) ([4ead1da](https://github.com/CodingForChrist/memorize-bible-verses-api-server/commit/4ead1dab28dd4a1524f992a621e9fe0f35a4c0f5))
+
 ## [2.1.0](https://github.com/CodingForChrist/memorize-bible-verses-api-server/compare/v2.0.0...v2.1.0) (2026-12-31)
 
 
