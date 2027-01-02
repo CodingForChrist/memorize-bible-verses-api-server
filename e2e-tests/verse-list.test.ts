@@ -31,7 +31,12 @@ describe("Verse List Endpoint", () => {
     assert.ok(Array.isArray(body));
     assert.ok(body.length >= 365);
 
-    assert.deepEqual(Object.keys(body[0]), ["verse", "date", "formattedDate"]);
+    assert.deepEqual(Object.keys(body[0]), [
+      "verse",
+      "date",
+      "formattedDate",
+      "description",
+    ]);
   });
 
   test("should error for an invalid year", async () => {

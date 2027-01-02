@@ -2,7 +2,8 @@
   {
     "verse": "Revelation 4:11",
     "date": "2027-01-01",
-    "formattedDate": "Friday, January 1, 2027"
+    "formattedDate": "Friday, January 1, 2027",
+    "description": "New Years Day (Holiday)"
   },
   {
     "verse": "Colossians 1:16",
@@ -10,104 +11,104 @@
     "formattedDate": "Saturday, January 2, 2027"
   },
   {
-    "verse": "Proverbs 3:19",
+    "verse": "Philippians 1:6",
     "date": "2027-01-03",
     "formattedDate": "Sunday, January 3, 2027"
   },
   {
-    "verse": "Psalm 147:5",
+    "verse": "John 20:21",
     "date": "2027-01-04",
     "formattedDate": "Monday, January 4, 2027"
   },
   {
-    "verse": "Jeremiah 32:17",
+    "verse": "2 Corinthians 6:2",
     "date": "2027-01-05",
     "formattedDate": "Tuesday, January 5, 2027"
   },
   {
-    "verse": "Isaiah 40:28",
-    "date": "2027-01-06",
-    "formattedDate": "Wednesday, January 6, 2027"
-  },
-  {
     "verse": "Genesis 1:1",
-    "date": "2027-01-07",
-    "formattedDate": "Thursday, January 7, 2027",
+    "date": "2027-01-06",
+    "formattedDate": "Wednesday, January 6, 2027",
     "plan": "Creation",
     "description": "preferred day of week is Wednesday"
   },
   {
     "verse": "Genesis 1:2",
-    "date": "2027-01-08",
-    "formattedDate": "Friday, January 8, 2027",
+    "date": "2027-01-07",
+    "formattedDate": "Thursday, January 7, 2027",
     "plan": "Creation",
     "description": "preferred day of week is Thursday"
   },
   {
     "verse": "Genesis 1:3",
-    "date": "2027-01-09",
-    "formattedDate": "Saturday, January 9, 2027",
+    "date": "2027-01-08",
+    "formattedDate": "Friday, January 8, 2027",
     "plan": "Creation",
     "description": "Day 1 - Light - preferred day of week is Friday"
   },
   {
     "verse": "Genesis 1:4-5",
-    "date": "2027-01-10",
-    "formattedDate": "Sunday, January 10, 2027",
+    "date": "2027-01-09",
+    "formattedDate": "Saturday, January 9, 2027",
     "plan": "Creation",
     "description": "Day 1 - Light & Darkness - preferred day of week is Saturday"
   },
   {
     "verse": "Genesis 1:8",
-    "date": "2027-01-11",
-    "formattedDate": "Monday, January 11, 2027",
+    "date": "2027-01-10",
+    "formattedDate": "Sunday, January 10, 2027",
     "plan": "Creation",
     "description": "Day 2 - Heavens - preferred day of week is Sunday"
   },
   {
     "verse": "Genesis 1:10-11",
-    "date": "2027-01-12",
-    "formattedDate": "Tuesday, January 12, 2027",
+    "date": "2027-01-11",
+    "formattedDate": "Monday, January 11, 2027",
     "plan": "Creation",
     "description": "Day 3 - Land, Sea & Plants - preferred day of week is Monday"
   },
   {
     "verse": "Genesis 1:16",
-    "date": "2027-01-13",
-    "formattedDate": "Wednesday, January 13, 2027",
+    "date": "2027-01-12",
+    "formattedDate": "Tuesday, January 12, 2027",
     "plan": "Creation",
     "description": "Day 4 - Sun, Moon & Stars - preferred day of week is Tuesday"
   },
   {
     "verse": "Genesis 1:20",
-    "date": "2027-01-14",
-    "formattedDate": "Thursday, January 14, 2027",
+    "date": "2027-01-13",
+    "formattedDate": "Wednesday, January 13, 2027",
     "plan": "Creation",
     "description": "Day 5 - Fish & Birds - preferred day of week is Wednesday"
   },
   {
     "verse": "Genesis 1:24",
-    "date": "2027-01-15",
-    "formattedDate": "Friday, January 15, 2027",
+    "date": "2027-01-14",
+    "formattedDate": "Thursday, January 14, 2027",
     "plan": "Creation",
     "description": "Day 6 - Animals - preferred day of week is Thursday"
   },
   {
     "verse": "Genesis 1:27",
-    "date": "2027-01-16",
-    "formattedDate": "Saturday, January 16, 2027",
+    "date": "2027-01-15",
+    "formattedDate": "Friday, January 15, 2027",
     "plan": "Creation",
     "description": "Day 6 - Man - preferred day of week is Friday"
   },
   {
     "verse": "Genesis 2:3",
-    "date": "2027-01-17",
-    "formattedDate": "Sunday, January 17, 2027",
+    "date": "2027-01-16",
+    "formattedDate": "Saturday, January 16, 2027",
     "plan": "Creation",
     "description": "Day 7 - Day of Rest - preferred day of week is Saturday"
   },
   {
-    "verse": "Deuteronomy 6:5",
+    "verse": "Hebrews 13:1-2",
+    "date": "2027-01-17",
+    "formattedDate": "Sunday, January 17, 2027"
+  },
+  {
+    "verse": "Colossians 4:5-6",
     "date": "2027-01-18",
     "formattedDate": "Monday, January 18, 2027"
   },
@@ -138,12 +139,12 @@
     "formattedDate": "Saturday, January 23, 2027"
   },
   {
-    "verse": "Job 36:22-24",
+    "verse": "Colossians 4:17",
     "date": "2027-01-24",
     "formattedDate": "Sunday, January 24, 2027"
   },
   {
-    "verse": "1 Chronicles 16:34",
+    "verse": "1 Corinthians 14:33",
     "date": "2027-01-25",
     "formattedDate": "Monday, January 25, 2027"
   },
@@ -163,7 +164,7 @@
     "formattedDate": "Thursday, January 28, 2027"
   },
   {
-    "verse": "Zephaniah 3:17",
+    "verse": "2 Corinthians 6:17-18",
     "date": "2027-01-29",
     "formattedDate": "Friday, January 29, 2027"
   },
@@ -173,7 +174,7 @@
     "formattedDate": "Saturday, January 30, 2027"
   },
   {
-    "verse": "Deuteronomy 7:9",
+    "verse": "1 Corinthians 16:13-14",
     "date": "2027-01-31",
     "formattedDate": "Sunday, January 31, 2027"
   },
@@ -248,12 +249,12 @@
     "description": "Day 10 - 10th Commandment"
   },
   {
-    "verse": "Joshua 1:8",
+    "verse": "Romans 6:1-2",
     "date": "2027-02-11",
     "formattedDate": "Thursday, February 11, 2027"
   },
   {
-    "verse": "Isaiah 53:6",
+    "verse": "1 Corinthians 15:55-57",
     "date": "2027-02-12",
     "formattedDate": "Friday, February 12, 2027"
   },
@@ -269,7 +270,7 @@
     "description": "Valentine's Day (Holiday)"
   },
   {
-    "verse": "Proverbs 17:17",
+    "verse": "2 Corinthians 9:7",
     "date": "2027-02-15",
     "formattedDate": "Monday, February 15, 2027"
   },
@@ -279,7 +280,7 @@
     "formattedDate": "Tuesday, February 16, 2027"
   },
   {
-    "verse": "Mark 10:45",
+    "verse": "Hebrews 10:23-25",
     "date": "2027-02-17",
     "formattedDate": "Wednesday, February 17, 2027"
   },
@@ -299,12 +300,12 @@
     "formattedDate": "Saturday, February 20, 2027"
   },
   {
-    "verse": "Acts 4:12",
+    "verse": "1 John 2:1-2",
     "date": "2027-02-21",
     "formattedDate": "Sunday, February 21, 2027"
   },
   {
-    "verse": "Hosea 6:6",
+    "verse": "James 4:10",
     "date": "2027-02-22",
     "formattedDate": "Monday, February 22, 2027"
   },
@@ -319,7 +320,7 @@
     "formattedDate": "Wednesday, February 24, 2027"
   },
   {
-    "verse": "Nehemiah 8:8",
+    "verse": "1 Thessalonians 5:16-18",
     "date": "2027-02-25",
     "formattedDate": "Thursday, February 25, 2027"
   },
@@ -334,7 +335,7 @@
     "formattedDate": "Saturday, February 27, 2027"
   },
   {
-    "verse": "Job 19:25-26",
+    "verse": "2 Corinthians 9:15",
     "date": "2027-02-28",
     "formattedDate": "Sunday, February 28, 2027"
   },
@@ -388,7 +389,7 @@
     "description": "Day 7"
   },
   {
-    "verse": "Matthew 10:32-33",
+    "verse": "Hebrews 11:1",
     "date": "2027-03-08",
     "formattedDate": "Monday, March 8, 2027"
   },
@@ -398,17 +399,17 @@
     "formattedDate": "Tuesday, March 9, 2027"
   },
   {
-    "verse": "Ecclesiastes 7:20",
+    "verse": "Hebrews 13:7-8",
     "date": "2027-03-10",
     "formattedDate": "Wednesday, March 10, 2027"
   },
   {
-    "verse": "Isaiah 64:6",
+    "verse": "John 16:13",
     "date": "2027-03-11",
     "formattedDate": "Thursday, March 11, 2027"
   },
   {
-    "verse": "Isaiah 1:18",
+    "verse": "Romans 8:31",
     "date": "2027-03-12",
     "formattedDate": "Friday, March 12, 2027"
   },
@@ -423,7 +424,7 @@
     "formattedDate": "Sunday, March 14, 2027"
   },
   {
-    "verse": "Joel 2:28-29",
+    "verse": "Galatians 2:20",
     "date": "2027-03-15",
     "formattedDate": "Monday, March 15, 2027"
   },
@@ -433,7 +434,7 @@
     "formattedDate": "Tuesday, March 16, 2027"
   },
   {
-    "verse": "Hebrews 11:1",
+    "verse": "Matthew 10:32-33",
     "date": "2027-03-17",
     "formattedDate": "Wednesday, March 17, 2027"
   },
@@ -508,12 +509,12 @@
     "formattedDate": "Wednesday, March 31, 2027"
   },
   {
-    "verse": "Micah 6:8",
+    "verse": "Romans 6:3-4",
     "date": "2027-04-01",
     "formattedDate": "Thursday, April 1, 2027"
   },
   {
-    "verse": "Lamentations 3:22-23",
+    "verse": "Philippians 3:10-11",
     "date": "2027-04-02",
     "formattedDate": "Friday, April 2, 2027"
   },
@@ -524,7 +525,7 @@
     "description": "Good Friday (Holiday)"
   },
   {
-    "verse": "Isaiah 52:14",
+    "verse": "Romans 6:5",
     "date": "2027-04-04",
     "formattedDate": "Sunday, April 4, 2027"
   },
@@ -535,47 +536,47 @@
     "description": "Easter (Holiday)"
   },
   {
-    "verse": "Romans 6:1-2",
+    "verse": "Romans 6:6",
     "date": "2027-04-06",
     "formattedDate": "Tuesday, April 6, 2027"
   },
   {
-    "verse": "Romans 6:3-4",
+    "verse": "Colossians 2:14-15",
     "date": "2027-04-07",
     "formattedDate": "Wednesday, April 7, 2027"
   },
   {
-    "verse": "Romans 6:5",
+    "verse": "Romans 6:7-8",
     "date": "2027-04-08",
     "formattedDate": "Thursday, April 8, 2027"
   },
   {
-    "verse": "Romans 6:6",
+    "verse": "Isaiah 53:5",
     "date": "2027-04-09",
     "formattedDate": "Friday, April 9, 2027"
   },
   {
-    "verse": "Romans 6:7-8",
+    "verse": "Romans 4:5",
     "date": "2027-04-10",
     "formattedDate": "Saturday, April 10, 2027"
   },
   {
-    "verse": "Romans 6:9-10",
+    "verse": "Genesis 9:1-2",
     "date": "2027-04-11",
     "formattedDate": "Sunday, April 11, 2027"
   },
   {
-    "verse": "Romans 6:11-12",
+    "verse": "Romans 6:9-10",
     "date": "2027-04-12",
     "formattedDate": "Monday, April 12, 2027"
   },
   {
-    "verse": "Jeremiah 17:9",
+    "verse": "James 2:9-10",
     "date": "2027-04-13",
     "formattedDate": "Tuesday, April 13, 2027"
   },
   {
-    "verse": "Isaiah 53:5",
+    "verse": "Romans 6:11-12",
     "date": "2027-04-14",
     "formattedDate": "Wednesday, April 14, 2027"
   },
@@ -585,7 +586,7 @@
     "formattedDate": "Thursday, April 15, 2027"
   },
   {
-    "verse": "Genesis 9:1-2",
+    "verse": "Romans 6:14",
     "date": "2027-04-16",
     "formattedDate": "Friday, April 16, 2027"
   },
@@ -688,7 +689,7 @@
     "description": "Day 4"
   },
   {
-    "verse": "2 Chronicles 7:14",
+    "verse": "Galatians 3:11",
     "date": "2027-05-05",
     "formattedDate": "Wednesday, May 5, 2027"
   },
@@ -698,7 +699,7 @@
     "formattedDate": "Thursday, May 6, 2027"
   },
   {
-    "verse": "Genesis 50:20",
+    "verse": "Colossians 1:13-14",
     "date": "2027-05-07",
     "formattedDate": "Friday, May 7, 2027"
   },
@@ -713,7 +714,7 @@
     "formattedDate": "Sunday, May 9, 2027"
   },
   {
-    "verse": "John 3:36",
+    "verse": "1 Thessalonians 5:21-22",
     "date": "2027-05-10",
     "formattedDate": "Monday, May 10, 2027"
   },
@@ -753,12 +754,12 @@
     "formattedDate": "Monday, May 17, 2027"
   },
   {
-    "verse": "Colossians 1:10-12",
+    "verse": "Galatians 5:22-24",
     "date": "2027-05-18",
     "formattedDate": "Tuesday, May 18, 2027"
   },
   {
-    "verse": "Colossians 1:13-14",
+    "verse": "Isaiah 53:6",
     "date": "2027-05-19",
     "formattedDate": "Wednesday, May 19, 2027"
   },
@@ -788,92 +789,106 @@
     "formattedDate": "Monday, May 24, 2027"
   },
   {
-    "verse": "John 1:1-2",
+    "verse": "2 Corinthians 10:5",
     "date": "2027-05-25",
     "formattedDate": "Tuesday, May 25, 2027"
   },
   {
-    "verse": "John 1:3",
+    "verse": "Ephesians 2:19-20",
     "date": "2027-05-26",
     "formattedDate": "Wednesday, May 26, 2027"
   },
   {
-    "verse": "John 1:4-5",
+    "verse": "Colossians 1:10-12",
     "date": "2027-05-27",
     "formattedDate": "Thursday, May 27, 2027"
   },
   {
-    "verse": "John 1:6-8",
+    "verse": "Galatians 4:4-6",
     "date": "2027-05-28",
     "formattedDate": "Friday, May 28, 2027"
   },
   {
-    "verse": "John 1:9",
+    "verse": "Titus 3:5",
     "date": "2027-05-29",
     "formattedDate": "Saturday, May 29, 2027"
   },
   {
-    "verse": "John 1:10-11",
+    "verse": "Micah 6:8",
     "date": "2027-05-30",
     "formattedDate": "Sunday, May 30, 2027"
   },
   {
-    "verse": "John 1:12-14",
+    "verse": "Revelation 4:8",
     "date": "2027-05-31",
     "formattedDate": "Monday, May 31, 2027"
   },
   {
-    "verse": "Revelation 19:15",
+    "verse": "John 1:1-2",
     "date": "2027-06-01",
-    "formattedDate": "Tuesday, June 1, 2027"
+    "formattedDate": "Tuesday, June 1, 2027",
+    "plan": "The Word Became Flesh - John 1",
+    "description": "Day 1"
   },
   {
-    "verse": "Matthew 18:15-17",
+    "verse": "John 1:3-4",
     "date": "2027-06-02",
-    "formattedDate": "Wednesday, June 2, 2027"
+    "formattedDate": "Wednesday, June 2, 2027",
+    "plan": "The Word Became Flesh - John 1",
+    "description": "Day 2"
   },
   {
-    "verse": "Psalm 5:3",
+    "verse": "John 1:5-6",
     "date": "2027-06-03",
-    "formattedDate": "Thursday, June 3, 2027"
+    "formattedDate": "Thursday, June 3, 2027",
+    "plan": "The Word Became Flesh - John 1",
+    "description": "Day 3"
   },
   {
-    "verse": "John 10:9-11",
+    "verse": "John 1:7-8",
     "date": "2027-06-04",
-    "formattedDate": "Friday, June 4, 2027"
+    "formattedDate": "Friday, June 4, 2027",
+    "plan": "The Word Became Flesh - John 1",
+    "description": "Day 4"
   },
   {
-    "verse": "1 Corinthians 2:2",
+    "verse": "John 1:9-10",
     "date": "2027-06-05",
-    "formattedDate": "Saturday, June 5, 2027"
+    "formattedDate": "Saturday, June 5, 2027",
+    "plan": "The Word Became Flesh - John 1",
+    "description": "Day 5"
   },
   {
-    "verse": "Galatians 3:28",
+    "verse": "John 1:11-12",
     "date": "2027-06-06",
-    "formattedDate": "Sunday, June 6, 2027"
+    "formattedDate": "Sunday, June 6, 2027",
+    "plan": "The Word Became Flesh - John 1",
+    "description": "Day 6"
   },
   {
-    "verse": "Exodus 3:14",
+    "verse": "John 1:13-14",
     "date": "2027-06-07",
-    "formattedDate": "Monday, June 7, 2027"
+    "formattedDate": "Monday, June 7, 2027",
+    "plan": "The Word Became Flesh - John 1",
+    "description": "Day 7"
   },
   {
-    "verse": "2 Peter 3:3-4",
+    "verse": "2 Thessalonians 3:14-15",
     "date": "2027-06-08",
     "formattedDate": "Tuesday, June 8, 2027"
   },
   {
-    "verse": "2 Peter 3:5-6",
+    "verse": "Titus 2:11",
     "date": "2027-06-09",
     "formattedDate": "Wednesday, June 9, 2027"
   },
   {
-    "verse": "Proverbs 22:6",
+    "verse": "2 Timothy 1:7",
     "date": "2027-06-10",
     "formattedDate": "Thursday, June 10, 2027"
   },
   {
-    "verse": "Nahum 1:3",
+    "verse": "Hebrews 13:5-6",
     "date": "2027-06-11",
     "formattedDate": "Friday, June 11, 2027"
   },
@@ -903,7 +918,7 @@
     "formattedDate": "Wednesday, June 16, 2027"
   },
   {
-    "verse": "Acts 2:41",
+    "verse": "1 Thessalonians 5:19-20",
     "date": "2027-06-17",
     "formattedDate": "Thursday, June 17, 2027"
   },
@@ -913,7 +928,7 @@
     "formattedDate": "Friday, June 18, 2027"
   },
   {
-    "verse": "John 20:21",
+    "verse": "Proverbs 13:4",
     "date": "2027-06-19",
     "formattedDate": "Saturday, June 19, 2027"
   },
@@ -923,7 +938,7 @@
     "formattedDate": "Sunday, June 20, 2027"
   },
   {
-    "verse": "Luke 20:25",
+    "verse": "Leviticus 19:18",
     "date": "2027-06-21",
     "formattedDate": "Monday, June 21, 2027"
   },
@@ -933,12 +948,12 @@
     "formattedDate": "Tuesday, June 22, 2027"
   },
   {
-    "verse": "Malachi 4:5-6",
+    "verse": "Revelation 13:18",
     "date": "2027-06-23",
     "formattedDate": "Wednesday, June 23, 2027"
   },
   {
-    "verse": "Amos 3:2-3",
+    "verse": "Proverbs 3:19",
     "date": "2027-06-24",
     "formattedDate": "Thursday, June 24, 2027"
   },
@@ -948,7 +963,7 @@
     "formattedDate": "Friday, June 25, 2027"
   },
   {
-    "verse": "Proverbs 13:4",
+    "verse": "2 Peter 3:3-4",
     "date": "2027-06-26",
     "formattedDate": "Saturday, June 26, 2027"
   },
@@ -958,7 +973,7 @@
     "formattedDate": "Sunday, June 27, 2027"
   },
   {
-    "verse": "Romans 4:5",
+    "verse": "Ephesians 3:20-21",
     "date": "2027-06-28",
     "formattedDate": "Monday, June 28, 2027"
   },
@@ -973,7 +988,7 @@
     "formattedDate": "Wednesday, June 30, 2027"
   },
   {
-    "verse": "Philippians 1:6",
+    "verse": "Amos 3:2-3",
     "date": "2027-07-01",
     "formattedDate": "Thursday, July 1, 2027"
   },
@@ -983,7 +998,7 @@
     "formattedDate": "Friday, July 2, 2027"
   },
   {
-    "verse": "Romans 6:14",
+    "verse": "Joshua 1:8",
     "date": "2027-07-03",
     "formattedDate": "Saturday, July 3, 2027"
   },
@@ -994,12 +1009,12 @@
     "description": "4th of July (Holiday)"
   },
   {
-    "verse": "Micah 5:2",
+    "verse": "Deuteronomy 6:5",
     "date": "2027-07-05",
     "formattedDate": "Monday, July 5, 2027"
   },
   {
-    "verse": "Philippians 3:10-11",
+    "verse": "Lamentations 3:22-23",
     "date": "2027-07-06",
     "formattedDate": "Tuesday, July 6, 2027"
   },
@@ -1014,17 +1029,17 @@
     "formattedDate": "Thursday, July 8, 2027"
   },
   {
-    "verse": "Colossians 2:14-15",
+    "verse": "Isaiah 52:14",
     "date": "2027-07-09",
     "formattedDate": "Friday, July 9, 2027"
   },
   {
-    "verse": "2 Timothy 1:7",
+    "verse": "Proverbs 22:6",
     "date": "2027-07-10",
     "formattedDate": "Saturday, July 10, 2027"
   },
   {
-    "verse": "Titus 3:5",
+    "verse": "Acts 2:41",
     "date": "2027-07-11",
     "formattedDate": "Sunday, July 11, 2027"
   },
@@ -1034,7 +1049,7 @@
     "formattedDate": "Monday, July 12, 2027"
   },
   {
-    "verse": "Romans 8:31",
+    "verse": "Revelation 20:15",
     "date": "2027-07-13",
     "formattedDate": "Tuesday, July 13, 2027"
   },
@@ -1150,12 +1165,12 @@
     "description": "Day 8"
   },
   {
-    "verse": "1 Corinthians 15:55-57",
+    "verse": "Matthew 18:15-17",
     "date": "2027-08-02",
     "formattedDate": "Monday, August 2, 2027"
   },
   {
-    "verse": "2 Corinthians 9:15",
+    "verse": "Job 19:25-26",
     "date": "2027-08-03",
     "formattedDate": "Tuesday, August 3, 2027"
   },
@@ -1195,12 +1210,12 @@
     "description": "Day 5"
   },
   {
-    "verse": "2 Corinthians 6:17-18",
+    "verse": "Zephaniah 3:17",
     "date": "2027-08-09",
     "formattedDate": "Monday, August 9, 2027"
   },
   {
-    "verse": "2 Corinthians 9:7",
+    "verse": "Genesis 50:20",
     "date": "2027-08-10",
     "formattedDate": "Tuesday, August 10, 2027"
   },
@@ -1210,7 +1225,7 @@
     "formattedDate": "Wednesday, August 11, 2027"
   },
   {
-    "verse": "2 Corinthians 10:5",
+    "verse": "John 10:9-11",
     "date": "2027-08-12",
     "formattedDate": "Thursday, August 12, 2027"
   },
@@ -1225,12 +1240,12 @@
     "formattedDate": "Saturday, August 14, 2027"
   },
   {
-    "verse": "Galatians 3:11",
+    "verse": "1 Corinthians 2:2",
     "date": "2027-08-15",
     "formattedDate": "Sunday, August 15, 2027"
   },
   {
-    "verse": "Galatians 3:13",
+    "verse": "Revelation 22:3",
     "date": "2027-08-16",
     "formattedDate": "Monday, August 16, 2027"
   },
@@ -1240,7 +1255,7 @@
     "formattedDate": "Tuesday, August 17, 2027"
   },
   {
-    "verse": "2 Thessalonians 3:3",
+    "verse": "1 John 1:9",
     "date": "2027-08-18",
     "formattedDate": "Wednesday, August 18, 2027"
   },
@@ -1250,12 +1265,12 @@
     "formattedDate": "Thursday, August 19, 2027"
   },
   {
-    "verse": "Galatians 5:16",
+    "verse": "1 Peter 3:16",
     "date": "2027-08-20",
     "formattedDate": "Friday, August 20, 2027"
   },
   {
-    "verse": "Galatians 5:22-24",
+    "verse": "2 Chronicles 7:14",
     "date": "2027-08-21",
     "formattedDate": "Saturday, August 21, 2027"
   },
@@ -1280,7 +1295,7 @@
     "formattedDate": "Wednesday, August 25, 2027"
   },
   {
-    "verse": "Ephesians 3:20-21",
+    "verse": "Proverbs 17:17",
     "date": "2027-08-26",
     "formattedDate": "Thursday, August 26, 2027"
   },
@@ -1310,37 +1325,37 @@
     "formattedDate": "Tuesday, August 31, 2027"
   },
   {
-    "verse": "Hosea 3:4-5",
+    "verse": "1 John 5:10",
     "date": "2027-09-01",
     "formattedDate": "Wednesday, September 1, 2027"
   },
   {
-    "verse": "2 Corinthians 6:2",
+    "verse": "Jeremiah 32:17",
     "date": "2027-09-02",
     "formattedDate": "Thursday, September 2, 2027"
   },
   {
-    "verse": "1 Corinthians 14:33",
+    "verse": "1 John 5:11",
     "date": "2027-09-03",
     "formattedDate": "Friday, September 3, 2027"
   },
   {
-    "verse": "1 Corinthians 16:13-14",
+    "verse": "Deuteronomy 7:9",
     "date": "2027-09-04",
     "formattedDate": "Saturday, September 4, 2027"
   },
   {
-    "verse": "Galatians 2:20",
+    "verse": "1 John 5:12",
     "date": "2027-09-05",
     "formattedDate": "Sunday, September 5, 2027"
   },
   {
-    "verse": "Philippians 4:19",
+    "verse": "Hosea 3:4-5",
     "date": "2027-09-06",
     "formattedDate": "Monday, September 6, 2027"
   },
   {
-    "verse": "Philippians 1:21",
+    "verse": "1 John 5:13",
     "date": "2027-09-07",
     "formattedDate": "Tuesday, September 7, 2027"
   },
@@ -1350,7 +1365,7 @@
     "formattedDate": "Wednesday, September 8, 2027"
   },
   {
-    "verse": "John 16:13",
+    "verse": "Isaiah 64:6",
     "date": "2027-09-09",
     "formattedDate": "Thursday, September 9, 2027"
   },
@@ -1444,7 +1459,7 @@
     "description": "Day 5 - fifth pair"
   },
   {
-    "verse": "Psalm 34:18-19",
+    "verse": "Philippians 4:19",
     "date": "2027-09-23",
     "formattedDate": "Thursday, September 23, 2027"
   },
@@ -1459,22 +1474,22 @@
     "formattedDate": "Saturday, September 25, 2027"
   },
   {
-    "verse": "1 John 5:10",
+    "verse": "Psalm 34:18-19",
     "date": "2027-09-26",
     "formattedDate": "Sunday, September 26, 2027"
   },
   {
-    "verse": "1 John 5:11",
+    "verse": "1 Chronicles 16:34",
     "date": "2027-09-27",
     "formattedDate": "Monday, September 27, 2027"
   },
   {
-    "verse": "1 John 5:12",
+    "verse": "Joel 2:28-29",
     "date": "2027-09-28",
     "formattedDate": "Tuesday, September 28, 2027"
   },
   {
-    "verse": "1 John 5:13",
+    "verse": "Philippians 1:21",
     "date": "2027-09-29",
     "formattedDate": "Wednesday, September 29, 2027"
   },
@@ -1484,32 +1499,32 @@
     "formattedDate": "Thursday, September 30, 2027"
   },
   {
-    "verse": "Colossians 4:5-6",
+    "verse": "Mark 10:45",
     "date": "2027-10-01",
     "formattedDate": "Friday, October 1, 2027"
   },
   {
-    "verse": "Colossians 4:17",
+    "verse": "2 Peter 3:5-6",
     "date": "2027-10-02",
     "formattedDate": "Saturday, October 2, 2027"
   },
   {
-    "verse": "Psalm 126:5-6",
+    "verse": "2 Timothy 3:16-17",
     "date": "2027-10-03",
     "formattedDate": "Sunday, October 3, 2027"
   },
   {
-    "verse": "1 Thessalonians 5:16-18",
+    "verse": "Titus 2:12",
     "date": "2027-10-04",
     "formattedDate": "Monday, October 4, 2027"
   },
   {
-    "verse": "1 Thessalonians 5:19-20",
+    "verse": "Psalm 5:3",
     "date": "2027-10-05",
     "formattedDate": "Tuesday, October 5, 2027"
   },
   {
-    "verse": "1 Thessalonians 5:21-22",
+    "verse": "John 3:36",
     "date": "2027-10-06",
     "formattedDate": "Wednesday, October 6, 2027"
   },
@@ -1519,22 +1534,22 @@
     "formattedDate": "Thursday, October 7, 2027"
   },
   {
-    "verse": "Ephesians 2:19-20",
+    "verse": "Micah 5:2",
     "date": "2027-10-08",
     "formattedDate": "Friday, October 8, 2027"
   },
   {
-    "verse": "Galatians 4:4-6",
+    "verse": "Galatians 3:28",
     "date": "2027-10-09",
     "formattedDate": "Saturday, October 9, 2027"
   },
   {
-    "verse": "2 Thessalonians 3:14-15",
+    "verse": "Revelation 19:15",
     "date": "2027-10-10",
     "formattedDate": "Sunday, October 10, 2027"
   },
   {
-    "verse": "1 Timothy 1:15",
+    "verse": "Hebrews 7:25",
     "date": "2027-10-11",
     "formattedDate": "Monday, October 11, 2027"
   },
@@ -1545,7 +1560,7 @@
     "description": "Columbus Day (Holiday)"
   },
   {
-    "verse": "1 Timothy 6:6-8",
+    "verse": "1 John 2:15-17",
     "date": "2027-10-13",
     "formattedDate": "Wednesday, October 13, 2027"
   },
@@ -1555,17 +1570,17 @@
     "formattedDate": "Thursday, October 14, 2027"
   },
   {
-    "verse": "Leviticus 19:18",
+    "verse": "Luke 20:25",
     "date": "2027-10-15",
     "formattedDate": "Friday, October 15, 2027"
   },
   {
-    "verse": "2 Timothy 3:12",
+    "verse": "Exodus 3:14",
     "date": "2027-10-16",
     "formattedDate": "Saturday, October 16, 2027"
   },
   {
-    "verse": "2 Timothy 3:16-17",
+    "verse": "Psalm 126:5-6",
     "date": "2027-10-17",
     "formattedDate": "Sunday, October 17, 2027"
   },
@@ -1575,12 +1590,12 @@
     "formattedDate": "Monday, October 18, 2027"
   },
   {
-    "verse": "Titus 2:11",
+    "verse": "Job 36:22-24",
     "date": "2027-10-19",
     "formattedDate": "Tuesday, October 19, 2027"
   },
   {
-    "verse": "Titus 2:12",
+    "verse": "Nehemiah 8:8",
     "date": "2027-10-20",
     "formattedDate": "Wednesday, October 20, 2027"
   },
@@ -1625,7 +1640,7 @@
     "formattedDate": "Thursday, October 28, 2027"
   },
   {
-    "verse": "Hebrews 10:23-25",
+    "verse": "2 Timothy 3:12",
     "date": "2027-10-29",
     "formattedDate": "Friday, October 29, 2027"
   },
@@ -1641,7 +1656,7 @@
     "description": "Halloween (Holiday)"
   },
   {
-    "verse": "Ecclesiastes 1:9",
+    "verse": "2 Peter 3:8-9",
     "date": "2027-11-01",
     "formattedDate": "Monday, November 1, 2027"
   },
@@ -1651,7 +1666,7 @@
     "formattedDate": "Tuesday, November 2, 2027"
   },
   {
-    "verse": "Galatians 6:7-9",
+    "verse": "2 Peter 3:10",
     "date": "2027-11-03",
     "formattedDate": "Wednesday, November 3, 2027"
   },
@@ -1661,17 +1676,17 @@
     "formattedDate": "Thursday, November 4, 2027"
   },
   {
-    "verse": "Hebrews 13:1-2",
+    "verse": "2 Peter 3:11-12",
     "date": "2027-11-05",
     "formattedDate": "Friday, November 5, 2027"
   },
   {
-    "verse": "Hebrews 13:5-6",
+    "verse": "Nahum 1:3",
     "date": "2027-11-06",
     "formattedDate": "Saturday, November 6, 2027"
   },
   {
-    "verse": "Hebrews 13:7-8",
+    "verse": "Ecclesiastes 7:20",
     "date": "2027-11-07",
     "formattedDate": "Sunday, November 7, 2027"
   },
@@ -1686,7 +1701,7 @@
     "formattedDate": "Tuesday, November 9, 2027"
   },
   {
-    "verse": "James 2:9-10",
+    "verse": "Jeremiah 17:9",
     "date": "2027-11-10",
     "formattedDate": "Wednesday, November 10, 2027"
   },
@@ -1696,7 +1711,7 @@
     "formattedDate": "Thursday, November 11, 2027"
   },
   {
-    "verse": "James 4:10",
+    "verse": "Revelation 11:15",
     "date": "2027-11-12",
     "formattedDate": "Friday, November 12, 2027"
   },
@@ -1711,7 +1726,7 @@
     "formattedDate": "Sunday, November 14, 2027"
   },
   {
-    "verse": "1 Corinthians 6:19-20",
+    "verse": "Ecclesiastes 1:9",
     "date": "2027-11-15",
     "formattedDate": "Monday, November 15, 2027"
   },
@@ -1721,7 +1736,7 @@
     "formattedDate": "Tuesday, November 16, 2027"
   },
   {
-    "verse": "Hebrews 7:25",
+    "verse": "1 Timothy 1:15",
     "date": "2027-11-17",
     "formattedDate": "Wednesday, November 17, 2027"
   },
@@ -1731,7 +1746,7 @@
     "formattedDate": "Thursday, November 18, 2027"
   },
   {
-    "verse": "1 Peter 3:16",
+    "verse": "Galatians 5:16",
     "date": "2027-11-19",
     "formattedDate": "Friday, November 19, 2027"
   },
@@ -1756,7 +1771,7 @@
     "formattedDate": "Tuesday, November 23, 2027"
   },
   {
-    "verse": "John 14:4-5",
+    "verse": "1 Corinthians 6:19-20",
     "date": "2027-11-24",
     "formattedDate": "Wednesday, November 24, 2027"
   },
@@ -1772,17 +1787,17 @@
     "description": "Thanksgiving Day (Holiday)"
   },
   {
-    "verse": "2 Peter 3:8-9",
+    "verse": "John 14:4-5",
     "date": "2027-11-27",
     "formattedDate": "Saturday, November 27, 2027"
   },
   {
-    "verse": "2 Peter 3:10",
+    "verse": "Galatians 6:7-9",
     "date": "2027-11-28",
     "formattedDate": "Sunday, November 28, 2027"
   },
   {
-    "verse": "2 Peter 3:11-12",
+    "verse": "Isaiah 40:28",
     "date": "2027-11-29",
     "formattedDate": "Monday, November 29, 2027"
   },
@@ -1792,27 +1807,27 @@
     "formattedDate": "Tuesday, November 30, 2027"
   },
   {
-    "verse": "1 Kings 2:3",
+    "verse": "Jude 1:3",
     "date": "2027-12-01",
     "formattedDate": "Wednesday, December 1, 2027"
   },
   {
-    "verse": "1 John 1:9",
+    "verse": "1 Corinthians 2:5",
     "date": "2027-12-02",
     "formattedDate": "Thursday, December 2, 2027"
   },
   {
-    "verse": "1 John 2:1-2",
+    "verse": "Colossians 3:1",
     "date": "2027-12-03",
     "formattedDate": "Friday, December 3, 2027"
   },
   {
-    "verse": "1 John 2:15-17",
+    "verse": "Jude 1:9",
     "date": "2027-12-04",
     "formattedDate": "Saturday, December 4, 2027"
   },
   {
-    "verse": "Numbers 24:17",
+    "verse": "Colossians 3:2-3",
     "date": "2027-12-05",
     "formattedDate": "Sunday, December 5, 2027"
   },
@@ -1822,27 +1837,27 @@
     "formattedDate": "Monday, December 6, 2027"
   },
   {
-    "verse": "1 John 5:4",
+    "verse": "Colossians 3:4",
     "date": "2027-12-07",
     "formattedDate": "Tuesday, December 7, 2027"
   },
   {
-    "verse": "Colossians 2:3",
+    "verse": "1 Kings 2:3",
     "date": "2027-12-08",
     "formattedDate": "Wednesday, December 8, 2027"
   },
   {
-    "verse": "Colossians 3:1",
+    "verse": "Acts 4:12",
     "date": "2027-12-09",
     "formattedDate": "Thursday, December 9, 2027"
   },
   {
-    "verse": "Colossians 3:2-3",
+    "verse": "Numbers 24:17",
     "date": "2027-12-10",
     "formattedDate": "Friday, December 10, 2027"
   },
   {
-    "verse": "Colossians 3:4",
+    "verse": "1 John 5:4",
     "date": "2027-12-11",
     "formattedDate": "Saturday, December 11, 2027"
   },
@@ -1867,12 +1882,12 @@
     "formattedDate": "Wednesday, December 15, 2027"
   },
   {
-    "verse": "Jude 1:3",
+    "verse": "Colossians 2:3",
     "date": "2027-12-16",
     "formattedDate": "Thursday, December 16, 2027"
   },
   {
-    "verse": "Jude 1:9",
+    "verse": "1 Timothy 6:6-8",
     "date": "2027-12-17",
     "formattedDate": "Friday, December 17, 2027"
   },
@@ -1882,7 +1897,7 @@
     "formattedDate": "Saturday, December 18, 2027"
   },
   {
-    "verse": "1 Corinthians 2:5",
+    "verse": "2 Thessalonians 3:3",
     "date": "2027-12-19",
     "formattedDate": "Sunday, December 19, 2027"
   },
@@ -1892,12 +1907,12 @@
     "formattedDate": "Monday, December 20, 2027"
   },
   {
-    "verse": "Revelation 4:8",
+    "verse": "Psalm 147:5",
     "date": "2027-12-21",
     "formattedDate": "Tuesday, December 21, 2027"
   },
   {
-    "verse": "Revelation 11:15",
+    "verse": "Hosea 6:6",
     "date": "2027-12-22",
     "formattedDate": "Wednesday, December 22, 2027"
   },
@@ -1907,7 +1922,7 @@
     "formattedDate": "Thursday, December 23, 2027"
   },
   {
-    "verse": "Revelation 13:18",
+    "verse": "Malachi 4:5-6",
     "date": "2027-12-24",
     "formattedDate": "Friday, December 24, 2027"
   },
@@ -1918,7 +1933,7 @@
     "description": "Christmas Day (Holiday)"
   },
   {
-    "verse": "Revelation 20:15",
+    "verse": "Isaiah 1:18",
     "date": "2027-12-26",
     "formattedDate": "Sunday, December 26, 2027"
   },
@@ -1933,7 +1948,7 @@
     "formattedDate": "Tuesday, December 28, 2027"
   },
   {
-    "verse": "Revelation 22:3",
+    "verse": "Galatians 3:13",
     "date": "2027-12-29",
     "formattedDate": "Wednesday, December 29, 2027"
   },
