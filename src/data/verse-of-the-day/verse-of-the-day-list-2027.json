@@ -185,7 +185,7 @@
     "description": "Day 1 - 1st Commandment"
   },
   {
-    "verse": "Exodus 20:4-6",
+    "verse": "Exodus 20:4",
     "date": "2027-02-02",
     "formattedDate": "Tuesday, February 2, 2027",
     "plan": "10 Commandments",
@@ -199,57 +199,61 @@
     "description": "Day 3 - 3rd Commandment"
   },
   {
-    "verse": "Exodus 20:8-10",
+    "verse": "Exodus 20:8",
     "date": "2027-02-04",
     "formattedDate": "Thursday, February 4, 2027",
     "plan": "10 Commandments",
-    "description": "Day 4 - 4th Commandment Part 1"
-  },
-  {
-    "verse": "Exodus 20:11",
-    "date": "2027-02-05",
-    "formattedDate": "Friday, February 5, 2027",
-    "plan": "10 Commandments",
-    "description": "Day 5 - 4th Commandment Part 2"
+    "description": "Day 4 - 4th Commandment"
   },
   {
     "verse": "Exodus 20:12",
+    "date": "2027-02-05",
+    "formattedDate": "Friday, February 5, 2027",
+    "plan": "10 Commandments",
+    "description": "Day 5 - 5th Commandment"
+  },
+  {
+    "verse": "Exodus 20:13",
     "date": "2027-02-06",
     "formattedDate": "Saturday, February 6, 2027",
     "plan": "10 Commandments",
-    "description": "Day 6 - 5th Commandment"
+    "description": "Day 6 - 6th Commandment"
   },
   {
-    "verse": "Exodus 20:13-15",
+    "verse": "Exodus 20:14",
     "date": "2027-02-07",
     "formattedDate": "Sunday, February 7, 2027",
     "plan": "10 Commandments",
-    "description": "Day 7 - 6th, 7th, and 8th Commandments"
+    "description": "Day 7 - 7th Commandment"
   },
   {
-    "verse": "Exodus 20:16-17",
+    "verse": "Exodus 20:15",
     "date": "2027-02-08",
     "formattedDate": "Monday, February 8, 2027",
     "plan": "10 Commandments",
-    "description": "Day 8 - 9th and 10th Commandments"
+    "description": "Day 8 - 8th Commandment"
+  },
+  {
+    "verse": "Exodus 20:16",
+    "date": "2027-02-09",
+    "formattedDate": "Tuesday, February 9, 2027",
+    "plan": "10 Commandments",
+    "description": "Day 9 - 9th Commandment"
+  },
+  {
+    "verse": "Exodus 20:17",
+    "date": "2027-02-10",
+    "formattedDate": "Wednesday, February 10, 2027",
+    "plan": "10 Commandments",
+    "description": "Day 10 - 10th Commandment"
   },
   {
     "verse": "Joshua 1:8",
-    "date": "2027-02-09",
-    "formattedDate": "Tuesday, February 9, 2027"
-  },
-  {
-    "verse": "1 Kings 2:3",
-    "date": "2027-02-10",
-    "formattedDate": "Wednesday, February 10, 2027"
-  },
-  {
-    "verse": "Isaiah 53:6",
     "date": "2027-02-11",
     "formattedDate": "Thursday, February 11, 2027"
   },
   {
-    "verse": "John 14:15",
+    "verse": "Isaiah 53:6",
     "date": "2027-02-12",
     "formattedDate": "Friday, February 12, 2027"
   },
@@ -1104,44 +1108,46 @@
     "description": "Day 2"
   },
   {
-    "verse": "1 Corinthians 13:5-7",
+    "verse": "1 Corinthians 13:5",
     "date": "2027-07-27",
     "formattedDate": "Tuesday, July 27, 2027",
     "plan": "Love - 1 Corinthians 13",
     "description": "Day 3"
   },
   {
-    "verse": "1 Corinthians 13:8",
+    "verse": "1 Corinthians 13:6-7",
     "date": "2027-07-28",
     "formattedDate": "Wednesday, July 28, 2027",
     "plan": "Love - 1 Corinthians 13",
     "description": "Day 4"
   },
   {
-    "verse": "1 Corinthians 13:9-10",
+    "verse": "1 Corinthians 13:8",
     "date": "2027-07-29",
     "formattedDate": "Thursday, July 29, 2027",
     "plan": "Love - 1 Corinthians 13",
     "description": "Day 5"
   },
   {
-    "verse": "1 Corinthians 13:11-12",
+    "verse": "1 Corinthians 13:9-10",
     "date": "2027-07-30",
     "formattedDate": "Friday, July 30, 2027",
     "plan": "Love - 1 Corinthians 13",
     "description": "Day 6"
   },
   {
-    "verse": "1 Corinthians 13:13",
+    "verse": "1 Corinthians 13:11-12",
     "date": "2027-07-31",
     "formattedDate": "Saturday, July 31, 2027",
     "plan": "Love - 1 Corinthians 13",
     "description": "Day 7"
   },
   {
-    "verse": "Revelation 4:8",
+    "verse": "1 Corinthians 13:13",
     "date": "2027-08-01",
-    "formattedDate": "Sunday, August 1, 2027"
+    "formattedDate": "Sunday, August 1, 2027",
+    "plan": "Love - 1 Corinthians 13",
+    "description": "Day 8"
   },
   {
     "verse": "1 Corinthians 15:55-58",
@@ -1786,7 +1792,7 @@
     "formattedDate": "Tuesday, November 30, 2027"
   },
   {
-    "verse": "Romans 8:1",
+    "verse": "1 Kings 2:3",
     "date": "2027-12-01",
     "formattedDate": "Wednesday, December 1, 2027"
   },
@@ -1886,7 +1892,7 @@
     "formattedDate": "Monday, December 20, 2027"
   },
   {
-    "verse": "Colossians 2:20-23",
+    "verse": "Revelation 4:8",
     "date": "2027-12-21",
     "formattedDate": "Tuesday, December 21, 2027"
   },
