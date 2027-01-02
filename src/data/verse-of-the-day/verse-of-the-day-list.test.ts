@@ -35,6 +35,47 @@ describe(`verse-of-the-day list for year ${year}`, () => {
     );
   });
 
+  test("should not contain overlapping verses", () => {
+    const parsedVerses = verseOfTheDayList2027.map(({ date, verse }) => ({
+      date,
+      verse,
+      parsed: VerseReferenceSchema.parse(verse),
+    }));
+    const overlaps: string[] = [];
+
+    for (let index = 0; index < parsedVerses.length; index++) {
+      for (
+        let otherIndex = index + 1;
+        otherIndex < parsedVerses.length;
+        otherIndex++
+      ) {
+        const first = parsedVerses[index];
+        const second = parsedVerses[otherIndex];
+        if (
+          first.parsed.fullBookName !== second.parsed.fullBookName ||
+          first.parsed.chapter !== second.parsed.chapter
+        ) {
+          continue;
+        }
+        const isOverlapping = !(
+          first.parsed.verseNumberEnd < second.parsed.verseNumberStart ||
+          first.parsed.verseNumberStart > second.parsed.verseNumberEnd
+        );
+        if (isOverlapping) {
+          overlaps.push(
+            `${first.date} (${first.verse}) <-> ${second.date} (${second.verse})`,
+          );
+        }
+      }
+    }
+
+    assert.equal(
+      overlaps.length,
+      0,
+      `found overlapping verses: ${overlaps.join(", ")}`,
+    );
+  });
+
   test("should have one verse for each day of the year", () => {
     const expectedDaysInYear = dayjs(`${year}-01-01`).isLeapYear() ? 366 : 365;
     assert.equal(verses.length, expectedDaysInYear);
