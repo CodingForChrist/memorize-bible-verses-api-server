@@ -5,7 +5,7 @@
     "description": "Day 1 - 1st Commandment"
   },
   {
-    "verse": "Exodus 20:4-6",
+    "verse": "Exodus 20:4",
     "plan": "10 Commandments",
     "description": "Day 2 - 2nd Commandment"
   },
@@ -15,28 +15,38 @@
     "description": "Day 3 - 3rd Commandment"
   },
   {
-    "verse": "Exodus 20:8-10",
+    "verse": "Exodus 20:8",
     "plan": "10 Commandments",
-    "description": "Day 4 - 4th Commandment Part 1"
-  },
-  {
-    "verse": "Exodus 20:11",
-    "plan": "10 Commandments",
-    "description": "Day 5 - 4th Commandment Part 2"
+    "description": "Day 4 - 4th Commandment"
   },
   {
     "verse": "Exodus 20:12",
     "plan": "10 Commandments",
-    "description": "Day 6 - 5th Commandment"
+    "description": "Day 5 - 5th Commandment"
   },
   {
-    "verse": "Exodus 20:13-15",
+    "verse": "Exodus 20:13",
     "plan": "10 Commandments",
-    "description": "Day 7 - 6th, 7th, and 8th Commandments"
+    "description": "Day 6 - 6th Commandment"
   },
   {
-    "verse": "Exodus 20:16-17",
+    "verse": "Exodus 20:14",
     "plan": "10 Commandments",
-    "description": "Day 8 - 9th and 10th Commandments"
+    "description": "Day 7 - 7th Commandment"
+  },
+  {
+    "verse": "Exodus 20:15",
+    "plan": "10 Commandments",
+    "description": "Day 8 - 8th Commandment"
+  },
+  {
+    "verse": "Exodus 20:16",
+    "plan": "10 Commandments",
+    "description": "Day 9 - 9th Commandment"
+  },
+  {
+    "verse": "Exodus 20:17",
+    "plan": "10 Commandments",
+    "description": "Day 10 - 10th Commandment"
   }
 ]
